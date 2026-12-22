@@ -32,7 +32,21 @@ The papers are unrefereed preprints. The [v1.0.0 release](https://github.com/ets
 
 ## AI use disclosure
 
-The author originated the research questions and the underlying conceptual ideas. The author used OpenAI's ChatGPT (GPT-6.3 Astra) for most of the proof development and manuscript preparation. The author reviewed the final manuscripts and takes full responsibility for their contents.
+Etsuo Kato proposed the initial questions, ideas and motivations, guided the research, reviewed the final manuscripts and takes full responsibility for their contents.
+
+**OpenAI ChatGPT (GPT-6.3 Astra)** proposed and formulated the main theorems, developed most of the mathematical arguments and proofs, and drafted and revised most of the text. It also assisted with literature searches, LaTeX typesetting, illustrations and supporting scripts, including the Python code for Figure 2 of the Abel paper.
+
+**Anthropic Claude Opus 5.5** reviewed successive drafts, checked selected arguments and citations, and suggested corrections and generalizations. It also checked notation and cross-references across the three papers. The AI reviews and numerical checks do not constitute independent human verification or formal verification of the proofs.
+
+The disclosures below expand on the brief statements in the v1.0.0 PDFs. On each Diderot page, open the indicated **AI Tool Disclosure** under **Certificates** for the full record, including the list of AI-autonomous proofs.
+
+| Paper and disclosure | Examples of Claude’s contributions |
+| --- | --- |
+| [Abel functions · v2](https://projectdiderot.com/papers/890c3ba8-e867-44c3-9edd-45ae43f5b26c) | Identified a gap in an earlier draft of Proposition 4.1 and suggested taking closures in the boundary identities. Reviewed the bounds in Theorem E and ran the supplied script to reproduce Figure 2. |
+| [Exceptional pairs · v3](https://projectdiderot.com/papers/76904bd4-fc80-40ff-bc5b-09a80206fb0a) | Suggested clarifications to Proposition 4.1 and Counterexample 5.2. Distinguished the lower bound for the integral from the bound for $J(x)$ in Theorem 4 and recommended making the uniform estimate in Theorem 5 explicit. |
+| [Bayesian characterization · v2](https://projectdiderot.com/papers/da9f3cd4-3840-4189-8367-476c9c6b9b4d) | Flagged the Gaussian exception to an earlier claim about distribution-preserving kernels. Observed that the proof of Proposition 5.2 extends beyond the logarithm to holomorphic and antiholomorphic maps. |
+
+The version numbers in this table refer to the disclosures. All three papers remain at GitHub release v1.0.0 and Diderot paper version 1.
 
 ## Build the PDFs
 

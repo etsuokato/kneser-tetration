@@ -1,0 +1,864 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Etsuo Kato. Preprint v1.0.0.
+% Standalone manuscript. Run pdflatex twice (a third pass updates references).
+% No external figures or bibliography files are required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=29mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,tikz,booktabs}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17324C}
+\definecolor{sea}{HTML}{006C69}
+\definecolor{rust}{HTML}{AC4C1A}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={A Bayesian characterization of the Cauchy family and the complex logarithm},
+pdfsubject={Two-level Bayesian consistency and family-preserving Markov kernels},
+pdfkeywords={Cauchy distribution, Bayesian plausibility, Pearson system, Markov kernels, harmonic measure, Abel equation},
+bookmarksopen=true,bookmarksopenlevel=1}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}A Bayesian characterization of the Cauchy family and the complex logarithm}
+\rhead{\small\sffamily\color{ink}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{Section~\thesection}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\cfoot{\small\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=5000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Id}{I_2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\law}{\mathcal L}
+\newcommand{\cau}{\mathsf C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\SK}{S_{\mathrm K}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{\sffamily doi:\,#1}}}
+\newcommand{\headword}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\pdfbookmark[1]{A Bayesian characterization of the Cauchy family and the complex logarithm}{title}
+\thispagestyle{plain}
+\newcommand*{\paperauthor}{Etsuo Kato}
+\newcommand*{\paperaffiliation}{}
+\ifx\paperauthor\empty\else\hypersetup{pdfauthor={\paperauthor}}\fi
+\begin{center}
+{\LARGE\bfseries\color{ink}A Bayesian characterization of the Cauchy\\[4pt]
+family and the complex logarithm\par}
+\ifx\paperauthor\empty\else\medskip{\large\paperauthor\par}\fi
+\ifx\paperaffiliation\empty\else{\small\paperaffiliation\par}\fi
+\medskip{\small 22 December 2026\quad\textperiodcentered\quad Preprint v1.0.0\quad\textperiodcentered\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\end{center}
+\begin{abstract}
+\noindent
+When can one signal update two forecasts in the same location--scale family while preserving both priors on average? For strictly positive $C^1$ densities, one forecast admits arbitrarily small nontrivial updates at every state exactly for Gaussian and full-line Pearson IV or VII laws, up to positive affine changes of the standardized variable. If the map between forecast parameters is $C^2$ with continuous, real, non-affine boundary values on an interval, simultaneous updates force the Cauchy family. The parameter map is then holomorphic or antiholomorphic in quartile coordinates. Normalized additive self-information selects the principal logarithm.
+
+We classify the Borel Markov kernels preserving each of these families. Among these families, only the Cauchy family admits a preserving kernel whose conditional laws are point masses on one set of positive measure and nondegenerate on another. If a kernel preserving such a family returns $\log x$ almost surely for every $x$ in a positive-measure subset of $(0,\infty)$, that family must be Cauchy. The kernel is unique up to a null set and adds Cauchy noise of scale $\pi$ to $\log|x|$ for negative $x$. Under an additional continuation rule, harmonic measure recovers the normalized Kneser Abel function for every base $b>e^{1/e}$. As $b$ grows, the resulting phase law concentrates at zero and is asymptotically log-uniform conditional on any fixed interval $[c,1]$ with $0<c<1$.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Bayesian plausibility, location--scale families, Pearson system, harmonic morphisms, Markov kernels, Abel equation.}
+\par\noindent{\small\textbf{2020 Mathematics Subject Classification.} Primary 60E05. Secondary 62F15, 31A05, 39B12.}
+\section{Introduction}
+A signal changes a forecast $P_z$ on the real line to $P_Z$, where $Z$ is random. Suppose that the same signal changes a second forecast from $P_{F(z)}$ to $P_{F(Z)}$. The law of total probability requires
+\begin{equation}\label{eq:two}
+                 \E P_Z=P_z,\qquad \E P_{F(Z)}=P_{F(z)}.
+\end{equation}
+Which families and maps admit nontrivial signals in every neighborhood of every state?
+
+Consider self-information. For known $p$, the rule $1/p\mapsto-\log p$ converts multiplication into addition. This boundary rule leaves the spread of a transformed forecast unspecified. It also says nothing about negative observations, which occur with positive probability in a full-support model.
+
+We study this question at two levels. For \emph{forecast parameters}, Theorem~\ref{th:main} separates the choice of distribution from the choice of map. Under the regularity conditions below, non-affine real boundary values select the Cauchy family. The information rule then selects the principal logarithm. One sequence of small experiments at each state suffices. We assume no underlying process or clock.
+
+For \emph{observations}, a single Markov kernel transforms the first observation into the second. In the Cauchy family, specifying the logarithm even on a positive-measure subset of the positive half-line fixes the output law at almost every negative input $x$. Its location is $\log|x|$ and its scale is $\pi$ (Corollary~\ref{cor:log}). Theorem~\ref{th:rows} shows how this property also identifies the family when only the first forecast is known to admit local updates.
+
+\newpage\headword{Relation to prior work.}
+Equation~\eqref{eq:two} expresses Bayes plausibility \cite{KG} for two distributions. Our restriction on posteriors leads to the Pearson system \cite{FS}. Baldi et al.\ \cite[p.~588]{BCFY} derive the skew Pearson law from a half-plane diffusion. We recover the generator up to speed from local mixtures and include the rank-one Gaussian case.
+
+The passage from a map preserving harmonic functions to conformality belongs to the theory of harmonic morphisms \cite{Fuglede,Ishihara}. Its probabilistic counterparts include the work of Bernard, Campbell and Davie \cite{BCD} and of {\O}ksendal and Csink \cite{OC}. Our initial tests consist only of threshold probabilities, and their common operator is unknown. Uniqueness of that operator up to a positive factor is the step that allows a comparison of the two levels.
+
+Knight \cite{Knight} characterizes the Cauchy type by invariance under fractional linear transformations. McCullagh \cite{McC} develops its complex parametrization. Letac \cite{Letac,LetacN} studies deterministic preservation and higher-dimensional conformal analogues. Section~\ref{sec:kernel} relates the kernel formulation to Letac's lemma and to composition operators \cite{Elliott,Izuchi}. Table~\ref{tab:families} compares the preserving kernels for all families in Theorem~\ref{th:one}. Section~\ref{sec:abel} applies the logarithmic case to Kneser's construction \cite{Kneser,TK}. For the inverse formulation see Paulsen and Cowgill \cite{PC}. We use the analytic results of \cite{Abel} to study the phase law as the base varies. Its density at one determines the vector fields studied in \cite{Pairs}.
+
+\section{Forecasts and main results}\label{sec:setup}
+\paragraph{A. State space.}
+Let $\mathcal P$ be a nonempty family of laws on $\R$ with strictly positive $C^1$ densities. Assume closure under $x\mapsto c x+b$ for $c>0$, $b\in\R$, and assume the first and third quartiles determine a member uniquely. Set
+\[
+ m=(q_1+q_3)/2,\qquad s=(q_3-q_1)/2,\qquad
+ z=(m,s)\in\HH=\R\times(0,\infty).
+\]
+The affine group acts transitively on ordered pairs of distinct quartiles. Thus there is a common distribution function $G$, with $G(-1)=1/4$ and $G(1)=3/4$, such that
+\begin{equation}\label{eq:cdf}
+ H_x(z)=P_z((-\infty,x])=G(t),\qquad t=(x-m)/s,\qquad f=G'.
+\end{equation}
+We assume neither symmetry nor finite moments of $P_z$. We freely identify $(m,s)$ with $m+is$ when using complex coordinates. Write $\cau_{m+is}$ for the law with density $s/[\pi((x-m)^2+s^2)]$.
+
+\paragraph{B. Boundary data.}
+Let $F=(u,v)\colon\HH\to\HH$ be $C^2$, in particular $v>0$. The general version assumes a continuous extension to an open interval $J\subset\R$ with
+\begin{equation}\label{eq:trace}
+                    F(x,0)=(\phi(x),0),\qquad x\in J,
+\end{equation}
+where $\phi$ is non-affine. The information version assumes a continuous extension for $x\ge1$ and
+\begin{equation}\label{eq:info}
+ F(1/p,0)=(I(p),0),\qquad I(pq)=I(p)+I(q),\qquad I(e^{-1})=1
+ \quad(0<p,q\le1).
+\end{equation}
+Continuity and additivity of $t\mapsto I(e^{-t})$ on $[0,\infty)$ give $\phi(x)=\log x$ for $x>1$. The inverse-probability interpretation applies on this boundary only. Interior observations have support on the entire real line.
+
+\paragraph{C. Local updates.}
+At each $z$ assume that there are random states $Z_j=z+\delta_j\in\HH$ such that
+\begin{equation}\label{eq:small}
+  |\delta_j|\le r_j\ \text{a.s.},\qquad r_j\downarrow0,\qquad
+  h_j=\E|\delta_j|^2>0.
+\end{equation}
+For \emph{one-level consistency} impose the first identity in \eqref{eq:two} for each $Z_j$. For \emph{two-level consistency} impose both for the same $Z_j$. Equality is equality of measures. An \emph{infinitesimal} version allows an error $o(h_j)$ in each required identity tested on each fixed half-line $(-\infty,x]$. There is no uniformity requirement in $x$ or $z$.
+
+A realization of the exact identities is to draw the signal $Z_j$ and then, conditionally on it, draw two observations with the displayed posterior marginals. This leaves their coupling unspecified. Section~\ref{sec:kernel} gives a single conditional law for the second observation given the first, independent of the state and the signal.
+
+\begin{theorem}[Two-level characterization]\label{th:main}
+Under A and B with \eqref{eq:trace}, the following conditions are equivalent.
+\begin{enumerate}
+\item Exact two-level updates exist at every state.
+\item Infinitesimal two-level updates exist at every state.
+\item $P_z=\cau_z$ for every $z$, and $u+iv$ is holomorphic or antiholomorphic on $\HH$.
+\end{enumerate}
+For every sequence as in item 2, in the quartile coordinates of A,
+\begin{equation}\label{eq:iso}
+ \frac{\E\delta_j}{h_j}\longrightarrow 0,\qquad
+ \frac{\E[\delta_j\delta_j^\top]}{h_j}\longrightarrow \tfrac12\Id.
+\end{equation}
+If B instead uses \eqref{eq:info}, the unique pair is $P_z=\cau_z$ and $u+iv=\Log z$, with $0<\Arg z<\pi$.
+\end{theorem}
+\noindent
+Thus nonlinearity of the real boundary values already selects the distribution. The specific logarithmic boundary data select the map. Existence in this theorem does not extend to arbitrary non-affine boundary data, which need not admit such a map.
+
+\begin{theorem}[One-level classification]\label{th:one}
+Under A, exact and infinitesimal one-level existence at every state are equivalent. Up to a positive affine change of the standardized variable, the possible densities are precisely
+\begin{equation}\label{eq:families}
+ c\, e^{-t^2/2}\quad\text{or}\quad
+ c_{\alpha,\eta}(1+t^2)^{-\alpha}\exp(\eta\arctan t),
+ \qquad \alpha>\tfrac12,\quad\eta\in\R .
+\end{equation}
+The constants normalize the densities. The second family includes the symmetric Pearson VII case $\eta=0$.
+\end{theorem}
+\noindent
+The transformation of the standardized variable in Theorem~\ref{th:one} has to be undone when reporting quartiles. The distinction matters for skew laws.
+
+\section{Recovering the one-level operator}\label{sec:operator}
+\begin{lemma}[Local extraction]\label{lem:extract}
+Assume infinitesimal one-level consistency at $z$. Every sequence in \eqref{eq:small} satisfying this requirement has a subsequence along which
+\[
+ \E\delta_j/h_j\to b,\qquad \E[\delta_j\delta_j^\top]/h_j\to \Sigma,\qquad
+ \Sigma\succeq0,\quad\tr \Sigma=1.
+\]
+For a $C^2$ test function $H$, set $\mathcal A H=b\cdot\nabla H+\tfrac12\tr(\Sigma D^2H)$. This generator annihilates every $H_x$ at $z$. Under the second identity it also annihilates every $H_x\circ F$ there.
+\end{lemma}
+\begin{proof}
+At $z$, $\nabla H_x=-f(t)(1,t)^\top/s$. Two distinct thresholds therefore give linearly independent gradients. First-order Taylor expansion with a bounded quadratic remainder gives $\nabla H_x\cdot\E\delta_j=O(h_j)$ for those two thresholds. Hence $\E\delta_j=O(h_j)$. Compactness gives the asserted subsequence. For any fixed $C^2$ test $H$ the expected second-order remainder is bounded in absolute value by $h_j$ times a modulus of continuity of $D^2H$ on the shrinking ball. Consequently
+\[
+ \frac{\E H(Z_j)-H(z)}{h_j}\longrightarrow \mathcal A H(z).
+\]
+The subsequence was chosen from the moments alone, so it works for each threshold without any further extraction.
+\end{proof}
+
+\begin{lemma}[Uniqueness up to speed]\label{lem:unique}
+At any point where a nonzero operator as above annihilates all thresholds, the pair $(\Sigma,sb)$ is determined by $f$ up to one positive factor, even if $\tr \Sigma=1$ is dropped. Either $\Sigma$ is positive definite or it has rank one with horizontal range.
+\end{lemma}
+\begin{proof}
+If $\Sigma=0$, the two gradients force $b=0$. Otherwise set
+\[
+ \Sigma=\begin{pmatrix}\sigma_{11}&\sigma_{12}\\\sigma_{12}&\sigma_{22}\end{pmatrix},\qquad
+ q(t)=\sigma_{11}+2\sigma_{12}t+\sigma_{22}t^2 .
+\]
+The three entries of $s^2D^2H_x$ are $f'$, $tf'+f$, and $t^2 f'+2tf$. Multiplication of $\mathcal A H_x=0$ by $2s^2$ gives the Pearson equation
+\begin{equation}\label{eq:pearson}
+ q f'+\bigl[q'-2s(b_1+b_2t)\bigr]f=0.
+\end{equation}
+The polynomial $2s(b_1+b_2t)-q'$ cannot vanish identically, since a positive constant density on $\R$ is impossible. If $\sigma_{22}>0$, a real zero of $q\ge0$ would be double. A nonzero numerator of degree at most one cannot cancel that double zero in the continuous function $f'/f$. Thus $q$ is irreducible over $\R$. The reduced rational function $f'/f$ determines $q$ and the numerator up to a common factor. This also determines $sb$ at that scale. If $\sigma_{22}=0$, positivity gives $\sigma_{12}=0$ and $\sigma_{11}>0$. Now $f'/f$ is polynomial, which excludes the preceding case and again fixes the coefficients up to scale.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:one}]
+By the lemmas, with trace fixed, $\Sigma$ and $sb$ are constant across states. In the rank-one case $f'/f$ is affine with negative slope by integrability. This gives a Gaussian. In the positive definite case use the linear change of state
+\begin{equation}\label{eq:whiten}
+ S(m,s)=\bigl(m-\sigma_{12}s/\sigma_{22},\ \sqrt{\det \Sigma}\,s/\sigma_{22}\bigr).
+\end{equation}
+It fixes the real boundary pointwise and satisfies $S\Sigma S^\top=(\det \Sigma/\sigma_{22})\Id$. A change $(m',s')=(m+hs,ks)$, $k>0$, replaces the standardized variable by $(t-h)/k$. The model remains a location--scale family. Normalizing speed gives
+\begin{equation}\label{eq:operator}
+ \mathcal A =\tfrac12\Delta+\frac{\beta}{s}\cdot\nabla,\qquad \beta\in\R^2
+\end{equation}
+in the new coordinates, with primes suppressed. Equation~\eqref{eq:pearson} now reads
+\[
+ \frac{f'(t)}{f(t)}=\frac{2\beta_1+2(\beta_2-1)t}{1+t^2}.
+\]
+Integration gives \eqref{eq:families} with $\eta=2\beta_1$ and $\alpha=1-\beta_2$. The exponential factor is bounded above and away from zero, so $\alpha>1/2$ is necessary and sufficient.
+
+Conversely, each density in \eqref{eq:families} satisfies \eqref{eq:pearson} for the corresponding operator. For the standard Gaussian take $\Sigma=\operatorname{diag}(1,0)$ and $sb=(0,-1/2)$. For the Pearson family take $\Sigma=\Id$ as in \eqref{eq:operator}. With $\beta=sb$, start a diffusion at $z$ with coefficient $\Sigma^{1/2}$ and drift $\beta/s$. Stop at the first hit of the sphere of radius $\varepsilon<s/2$ about $z$ or at time $\varepsilon^2$, whichever comes first. Local smoothness gives existence up to this time. Each $H_x$ of the stopped process is a bounded martingale by It\^o's formula. Its mean is unchanged. The stopped law is nontrivial since $\mathcal A |w-z|^2=\tr \Sigma+2(w-z)\cdot b(w)>0$ throughout a sufficiently small ball. Taking radii tending to zero gives exact updates. Returning to quartile coordinates preserves locality and the measure identities.
+\end{proof}
+
+\begin{remark}
+Multiplying \eqref{eq:operator} by $s^2$ gives the generator displayed by Baldi et al.\ \cite[p.~588]{BCFY} just before their stochastic differential equation (1.3),
+\[
+ s^2\mathcal A =\tfrac12 s^2\Delta-\mu s\partial_m-(\nu-\tfrac12)s\partial_s,
+ \qquad \mu=-\beta_1,\quad \nu=\tfrac12-\beta_2.
+\]
+Their hitting density (1.2) agrees with \eqref{eq:families} since $\eta=-2\mu$ and $\alpha=\nu+1/2$. Thus $\nu>0$ corresponds exactly to $\alpha>1/2$. Our converse uses only local stopping.
+\end{remark}
+
+\section{Rigidity across two levels}\label{sec:rigidity}
+Assume infinitesimal two-level consistency and $F\in C^2(\HH,\HH)$. We use no boundary hypothesis in deriving the operator identity. Fix a common speed convention at every state. By Lemma~\ref{lem:extract}, the second requirement in \eqref{eq:two} gives $\mathcal A (H_x\circ F)=0$. The chain rule at $z$ gives a new operator at $F(z)$ with second-order matrix $DF\,\Sigma\,DF^\top$ and drift $\mathcal A F=(\mathcal A u,\mathcal A v)^\top$. Lemma~\ref{lem:unique} implies that for some $\lambda(z)\ge0$,
+\begin{equation}\label{eq:push}
+ DF\,\Sigma\,DF^\top=\lambda \Sigma,\qquad \mathcal A F=\lambda b(F(z)).
+\end{equation}
+When the first matrix vanishes, the two independent gradients at $F(z)$ force $\mathcal A F=0$, so the same statement holds with $\lambda=0$. In particular,
+\[
+ \mathcal A (g\circ F)=\lambda (\mathcal A g)\circ F
+\]
+for every $C^2$ function $g$. This full operator identity follows from testing only the threshold probabilities.
+
+\begin{lemma}[Exclusion of horizontal noise]\label{lem:rank}
+Non-affine real boundary values exclude the rank-one case of Lemma~\ref{lem:unique}.
+\end{lemma}
+\begin{proof}
+Normalize $\Sigma=\operatorname{diag}(1,0)$ and put $\beta=sb$. Integrability in \eqref{eq:pearson} gives $\beta_2<0$. The matrix identity in \eqref{eq:push} gives $v_m=0$ and $\lambda=u_m^2$. Its drift identity in the second coordinate becomes
+\[
+              \frac{\beta_2}{s}v'(s)=u_m(m,s)^2\frac{\beta_2}{v(s)} .
+\]
+Hence $|u_m|$ is constant along each horizontal line. Continuity implies $u_m$ itself is constant there. The affine functions $u(\cdot,s)$ have a pointwise limit on $J$ as $s\downarrow0$. Evaluating at two distinct points determines the limits of both coefficients. The boundary values are affine, a contradiction.
+\end{proof}
+
+\begin{lemma}[Positive definite case]\label{lem:drift}
+Suppose $\Sigma$ is positive definite and $F$ is nonconstant. In the coordinates \eqref{eq:whiten}, the transformed map is holomorphic or antiholomorphic. If $\beta\ne0$ in \eqref{eq:operator}, the map is an affine similarity with constant derivative $\rho O$, where $\rho>0$, $O$ is orthogonal, $O\beta=\beta$ and $v=\rho s$.
+\end{lemma}
+\begin{proof}
+Use the same change $S$ on the two copies of $\HH$, replacing $F$ by $SFS^{-1}$ and the forecasts by $P_{S^{-1}z}$. Both $S$ and its inverse extend as the identity on the real axis. The updates still satisfy the required estimates since the old and new $h_j$ are comparable. After normalizing speed, \eqref{eq:push} reads
+\begin{equation}\label{eq:ortho}
+ DF\,DF^\top=\lambda\Id,\qquad
+ \tfrac12\Delta F+\tfrac1s DF\,\beta=\tfrac{\lambda}{v}\beta .
+\end{equation}
+On $\{\lambda>0\}$ the differential is a similarity. Locally its orientation is fixed, so the ordinary or conjugate Cauchy--Riemann equations hold. In particular both components are harmonic there. They are also harmonic on the interior of $\{DF=0\}$, where the map is locally constant. These open sets have dense union, and $F$ is $C^2$. Thus $\Delta F=0$ everywhere. Harmonicity implies real analyticity. Since $F$ is nonconstant, one of the two systems of Cauchy--Riemann equations holds on an open ball and hence on the connected half-plane.
+
+Suppose $\beta\ne0$. In a ball where $\lambda>0$, write $DF=\rho O$, $\rho=\sqrt\lambda>0$, $O$ orthogonal. By the second equation of \eqref{eq:ortho},
+\[
+                     O\beta=(\rho s/v)\beta.
+\]
+Taking norms gives $\rho s=v$, hence $O\beta=\beta$. The orthogonal stabilizer of a nonzero vector in the plane consists of just two elements. Continuity makes $O$ constant on this ball. The map $O^\top F$ then has derivative $\rho\Id$. Equality of mixed partials of its two components gives $\partial_m\rho=\partial_s\rho=0$. Thus $F$ is affine on the ball, and real analyticity makes it affine everywhere. The identities for its derivative and for $v$ therefore hold globally.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Exact consistency implies infinitesimal consistency. Lemma~\ref{lem:rank} gives positive definiteness. Since \eqref{eq:whiten} fixes the boundary, \eqref{eq:trace} excludes the affine similarity in Lemma~\ref{lem:drift}. Thus $\Sigma=\Id$ and $b=0$ in the transformed coordinates at the chosen speed. Equation~\eqref{eq:pearson} becomes $((1+t^2)f)'=0$, so $f(t)=1/[\pi(1+t^2)]$. In these coordinates the quartiles are $m-s$ and $m+s$. Since they determine the original coordinates by definition, $S$ must be the identity. This also transfers the holomorphic or antiholomorphic conclusion to the original coordinates. Under trace-one normalization every subsequential limit is $(b,\Sigma)=(0,\Id/2)$. Relative compactness in Lemma~\ref{lem:extract} proves \eqref{eq:iso} for the whole sequence.
+
+Conversely, the Cauchy thresholds $H_x(z)=\Arg(z-x)/\pi$ are harmonic. Their compositions with a holomorphic or antiholomorphic $F$ are harmonic as well. Uniform measure on any circle centered at $z$ of radius less than $s$ therefore gives both identities by the mean-value property.
+
+Finally, under \eqref{eq:info}, let $\widetilde F$ equal $u+iv$ in the holomorphic case and $u-iv$ in the antiholomorphic case. The holomorphic function $\widetilde F-\Log$ has continuous zero boundary data on $(1,\infty)$. Schwarz reflection across a subinterval and the identity theorem make it zero on $\HH$. Since $\im\Log z>0$ and $v>0$, only $\widetilde F=u+iv$ is possible. The converse was just proved.
+\end{proof}
+
+\begin{remark}[Why the boundary data matter]
+For $F(z)=z$, the second mixture identity repeats the first. More generally, $F(m,s)=(cm+b,cs)$ with $c>0$ preserves every one-level mixture by affine equivariance. A restriction on $F$ is essential. On the other hand, the argument for vanishing drift requires no prescribed formula for the non-affine boundary values.
+\end{remark}
+
+\begin{corollary}[Information coordinates]\label{cor:info}
+If $X\sim\cau_{m+is}$, the information map is
+\[
+ (u,v)=\left(\E\log|X|,\ \pi\Prob(X<0)\right)
+ =\left(\tfrac12\log(m^2+s^2),\ \tfrac\pi2-\arctan(m/s)\right).
+\]
+\end{corollary}
+\begin{proof}
+Write $X=m+s\tan U$ with $U$ uniform on $(-\pi/2,\pi/2)$. If $m+is=r e^{i\theta}$, then $\log|X|=\log r+\log|\cos(U-\theta)|-\log|\cos U|$. The logarithmic singularities are integrable and the last two terms have equal means by periodicity. The sign probability is $H_0(z)$.
+\end{proof}
+
+\clearpage
+\section{What a signal can reveal}\label{sec:signals}
+The asymptotic statement \eqref{eq:iso} concerns second moments. It does not specify an angular distribution for general updates. The Fisher information matrix of the Cauchy family in $(m,s)$ is $\Id/(2s^2)$, so the same isotropy holds in its Fisher metric. Indeed, at $X=m+s\tan U$ the two scores are $\sin(2U)/s$ and $-\cos(2U)/s$. In complex notation \eqref{eq:iso} gives $\E(\delta_{j,1}+i\delta_{j,2})^2=o(h_j)$. This is the second-moment counterpart of the vanishing complex quadratic variation of continuous conformal martingales \cite{GS}. Our updates need not be sampled from a single process.
+
+\begin{proposition}[Exact signals]\label{prop:exact}
+Let $P_z=\cau_z$, let $F:\HH\to\HH$ be holomorphic or antiholomorphic, and put $Z=z+\delta$ with $|\delta|\le r<s$. The first identity of \eqref{eq:two} holds if and only if
+\begin{equation}\label{eq:mom}
+                   \E \delta^n=0\quad(n=1,2,\ldots)
+\end{equation}
+in complex notation. It then implies the second identity. If $|\delta|=r>0$ almost surely, its angle is uniform. No nontrivial finitely supported update is exact.
+\end{proposition}
+\begin{proof}
+For $t>0$ the characteristic function of $\cau_z$ is $e^{itz}$. The first identity is equivalent to $\E e^{it\delta}=1$ for $t>0$, since negative arguments follow by conjugation. Boundedness allows termwise expansion in $t$, proving the moment equivalence. These moments reproduce the value at the center of every function harmonic on a neighborhood of the closed disk, by taking real parts of convergent power series. Apply this to $H_x\circ F$. At fixed radius the nonconstant Fourier coefficients of the angular law vanish, giving uniformity. In the finite case $\E p(\delta)=p(0)$ for all complex polynomials. Interpolating on the support together with $0$ shows that every nonzero atom has mass zero.
+\end{proof}
+
+\begin{proposition}[Minimal support to second order]\label{prop:three}
+Let $P_z=\cau_z$ and let $F:\HH\to\HH$ be holomorphic or antiholomorphic. At each $z$, there are infinitesimal two-level updates supported on three points at arbitrarily small radii. In every sequence of updates satisfying \eqref{eq:small} and both infinitesimal identities, the support eventually contains at least three points.
+\end{proposition}
+\begin{proof}
+For $0<r<s$, take $\delta$ uniform on $r\{1,e^{2\pi i/3},e^{4\pi i/3}\}$. Its mean is zero and its real covariance is $r^2\Id/2$. For either $g=H_x$ or $g=H_x\circ F$, harmonicity gives
+\[
+ \E g(z+\delta)-g(z)=\tfrac14 r^2\Delta g(z)+o(r^2)=o(r^2).
+\]
+For the lower bound, the first forecast alone gives \eqref{eq:iso} in the Cauchy case. Indeed, $(b,\Sigma)=(0,\Id/2)$ annihilates every threshold. Lemmas~\ref{lem:extract} and \ref{lem:unique} make this the only possible normalized limit, independently of the boundary values of $F$. Since $|\E\delta_j|^2/h_j\to0$, it follows that $\operatorname{Cov}(\delta_j)/h_j\to\Id/2$. A law on at most two points has covariance of rank at most one, which excludes any such subsequence.
+\end{proof}
+
+\section{Markov kernels preserving a location--scale family}\label{sec:kernel}
+Suppose a channel returns $\log x$ with certainty for some positive observations. What can it do on the negative half-line? We first answer this question for Cauchy laws, then compare all families admitted by Theorem~\ref{th:one}.
+
+A Borel Markov kernel $K$ on $\R$ assigns a probability measure $K(x,\cdot)$ to each $x$, with $x\mapsto K(x,B)$ Borel for every Borel $B$. Write
+\[
+ (\mu K)(B)=\int K(x,B)\,\mu(\dd x),\qquad
+ (Kg)(x)=\int g(y)\,K(x,\dd y).
+\]
+Thus $\int g\dd(\mu K)=\int Kg\dd\mu$ for bounded Borel $g$. We identify kernels agreeing as measures outside a single Lebesgue-null set of inputs. Write $\cau_a=\delta_a$ for $a\in\R$. Preservation means that each nondegenerate input in the family has a nondegenerate output in the family. Surjectivity is unnecessary.
+
+\subsection{Cauchy kernels and boundary values}
+\begin{theorem}[Cauchy-preserving kernels]\label{th:kernel}
+The equivalence classes of Cauchy-preserving Borel Markov kernels on $\R$ are in bijection with the holomorphic or antiholomorphic maps $F:\HH\to\HH$, counting constant maps once. The correspondence is
+\begin{equation}\label{eq:kernel}
+ \cau_z K_F=\cau_{F(z)}\quad(z\in\HH),\qquad
+ K_F(x,\cdot)=\cau_{F^*(x)}\quad\text{for a.e. }x\in\R ,
+\end{equation}
+where $F^*$ is the finite nontangential boundary value. No regularity of the induced parameter map is assumed. For two such maps $F_1,F_2$,
+\begin{equation}\label{eq:compose}
+                    K_{F_1} K_{F_2}=K_{F_2\circ F_1}
+\end{equation}
+on equivalence classes, with the leftmost kernel applied first.
+\end{theorem}
+
+\begin{proof}
+\emph{A determining family.}
+Set $T(w)=(w-i)/(w+i)$, so $T^{-1}(\zeta)=i(1+\zeta)/(1-\zeta)$. This Cayley map takes $\HH$ onto $\DD$ and $\R$ bijectively onto $\partial\DD\setminus\{1\}$. For $n\ge1$,
+\begin{equation}\label{eq:cayley}
+       \int T(y)^n\,\cau_w(\dd y)=T(w)^n
+       \qquad(w\in\HH\cup\R).
+\end{equation}
+In the interior this is the Poisson formula for the bounded holomorphic function $T^n$ \cite[Theorems~7.17 and 7.28]{ABR}. At the boundary it follows from the point-mass convention. These integrals determine a probability measure on $\R$. After transport by $T$, the negative Fourier modes follow by conjugation and the constant mode is one. Trigonometric polynomials are dense in the continuous functions on the circle.
+
+\emph{Recovering the parameter map.}
+For any kernel put
+\begin{equation}\label{eq:Mn}
+ k_n(x)=\int T(y)^n K(x,\dd y),\qquad
+ M_n(z)=\int k_n(x)\,\cau_z(\dd x).
+\end{equation}
+Each $k_n$ is Borel with $|k_n|\le1$, so each $M_n$ is bounded and harmonic. If the kernel preserves the family, identifiability defines $F$ pointwise. Fubini's theorem and \eqref{eq:cayley} give
+\[
+ M_n=T(F)^n,\qquad F=T^{-1}\circ M_1,\qquad M_2=M_1^2 .
+\]
+In particular $F$ is real analytic. Write $u=M_1$. Since $u$ and $u^2$ are harmonic,
+\[
+ 0=\Delta(u^2)=2u\Delta u+8(\partial_z u)(\partial_{\bar z}u)
+              =8(\partial_z u)(\partial_{\bar z}u).
+\]
+The first factor in the product is holomorphic and the second antiholomorphic. If the first is nonzero somewhere, the second vanishes on a disk and hence everywhere. Otherwise the first vanishes identically. Hence $F=T^{-1}\circ u$ is holomorphic or antiholomorphic on all of $\HH$. Two moments suffice only because the output laws are known to be Cauchy.
+
+\emph{Constructing the kernel.}
+Conversely let $F$ be as stated and set $u=T\circ F$. Apply Fatou's theorem to $u$ or its conjugate \cite[Theorems~7.17 and 7.28]{ABR}. The nontangential limit $u^*$ exists almost everywhere. If $u^*=1$ on a set of positive measure, boundary uniqueness applied to $u-1$ or its conjugate would give $u\equiv1$. We use the disk uniqueness theorem \cite[Theorem~B]{Danielyan} after a Cayley change of domain, which preserves boundary null sets away from its pole. Hence $F^*=T^{-1}(u^*)$ is finite almost everywhere. A Borel version is the finite limit of $F(x+i/j)$ where it exists and $i$ elsewhere.
+
+For $w=a+ib$, $b\ge0$, $\cau_w$ is the law of $a+bW$ for $W\sim\cau_i$. This proves measurability of the kernel in \eqref{eq:kernel}, including real boundary values. Each $u^n$ is bounded harmonic, so
+\[
+ \int T(y)^n\,(\cau_z K_F)(\dd y)
+     =\int (u^*(x))^n\,\cau_z(\dd x)
+     =u(z)^n=T(F(z))^n .
+\]
+This proves \eqref{eq:kernel} by the determining property.
+
+\emph{Uniqueness and composition.}
+For each rational $q$, two kernels with the same $F$ have a difference on $(-\infty,q]$ whose Poisson integral vanishes identically. Taking boundary limits at Lebesgue points gives equality almost everywhere. The union of the exceptional sets over all rational $q$ is null. Outside it the two probability measures coincide.
+
+For a Borel null set $N$,
+\[
+ \int K_F(x,N)\,\cau_i(\dd x)=\cau_{F(i)}(N)=0.
+\]
+Since $\cau_i$ is equivalent to Lebesgue measure, $K_F(x,N)=0$ for almost every $x$. Thus changing the second kernel on $N$ leaves the composite unchanged almost everywhere, even when the first kernel has point-mass rows. Changing the first kernel on a null set is harmless directly. Now $(\cau_z K_{F_1})K_{F_2}=\cau_{F_2(F_1(z))}$ and uniqueness give \eqref{eq:compose}.
+\end{proof}
+
+\headword{Degenerate outputs.}
+If point masses are also allowed as output laws, the only additional kernels are $K(x,\cdot)=\delta_c$ almost everywhere for a fixed $c\in\R$. Indeed, if $\cau_z K=\delta_c$ at even one interior state, integrating $K(x,\R\setminus\{c\})$ against the strictly positive input density proves this assertion. Such a kernel can charge a null set with probability one, so the preceding conclusion about composition uses nondegeneracy.
+
+\subsection{Partial tests and logarithmic boundary data}
+\begin{corollary}[Testing on a set of positive area]\label{cor:area}
+Suppose $\cau_z K$ is a nondegenerate Cauchy law for every $z$ in a measurable set $E\subset\HH$ of positive planar Lebesgue measure. Then $K$ preserves the entire Cauchy family.
+\end{corollary}
+\begin{proof}
+For every $n\ge2$ the function $M_n-M_1^n$ defined by \eqref{eq:Mn} is real analytic on $\HH$ and vanishes on $E$. The zero-set theorem for real analytic functions \cite{Mityagin}, applied to both components, gives $M_n=M_1^n$ throughout $\HH$. Also $|M_1|\le1$, with strict inequality on $E$. Equality anywhere would give a harmonic function $\re(e^{-i\theta}M_1)$ attaining its maximum one in the interior for a suitable $\theta$, contradicting strict inequality on $E$. Thus $F=T^{-1}\circ M_1$ is defined throughout. All the moments in \eqref{eq:cayley} agree with those of $\cau_{F(z)}$, which proves the assertion.
+\end{proof}
+
+A line of parameters need not suffice. The kernel $K(x,\cdot)=(\delta_x+\delta_{-x})/2$ fixes every $\cau_{is}$. For $m\ne0$ the output at $m+is$ has characteristic function $e^{-s|t|}\cos(mt)$, with real zeros, whereas a Cauchy characteristic function never vanishes.
+
+\begin{corollary}[The logarithm from partial boundary data]\label{cor:log}
+Suppose $K$ preserves the Cauchy family and $K(x,\cdot)=\delta_{\log x}$ for almost every $x$ in a measurable set $A\subset(0,\infty)$ of positive length. Then $\cau_z K=\cau_{\Log z}$ for every $z\in\HH$ and, up to a null set,
+\begin{equation}\label{eq:logkernel}
+ K(x,\cdot)=
+ \begin{cases}
+ \delta_{\log x}, & x>0,\\
+ \cau_{\log|x|+i\pi},&x<0 .
+ \end{cases}
+\end{equation}
+Conversely, this formula with any law at zero realizes the logarithm.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{th:kernel} gives $F^*(x)=\log x$ almost everywhere on $A$. For holomorphic $F$, boundary uniqueness applied to the bounded holomorphic function $T\circ F-T\circ\Log$ yields $F=\Log$. If $F$ is antiholomorphic, then $\Log-\overline F$ is a holomorphic self-map of $\HH$ with boundary value zero almost everywhere on $A$. Since $T(0)=-1$, boundary uniqueness gives $T\circ(\Log-\overline F)\equiv-1$, impossible in $\DD$. The boundary values of the principal logarithm in \eqref{eq:kernel} now give both claims.
+\end{proof}
+
+In particular, for independent $X\sim\cau_z$ and $W\sim\cau_i$,
+\begin{equation}\label{eq:sample}
+ Y=\log|X|+\pi\mathbf 1_{\{X<0\}}W\ \sim\ \cau_{\Log z}.
+\end{equation}
+The conditional scale $\pi$ on negative inputs differs from the marginal scale $\Arg z=\pi\Prob(X<0)$ of Corollary~\ref{cor:info}. For example, at $z=i$ the variable $\log|X|$ alone has density $1/(\pi\cosh y)$, whereas $Y$ is Cauchy with scale $\pi/2$. No deterministic function of $X$ implements this channel for every $z$.
+
+\subsection{From observations to simultaneous updates}
+\begin{corollary}[One kernel for all experiments]\label{cor:kernel}
+Under A and B with \eqref{eq:trace}, exact two-level existence is equivalent to exact one-level existence together with a single Borel kernel $K$ such that $P_z K=P_{F(z)}$ for all $z$. Then every exact first-level mixture, even one with unrestricted support in $\HH$, preserves the second forecast. Under \eqref{eq:info} the kernel is \eqref{eq:logkernel} almost everywhere.
+\end{corollary}
+\begin{proof}
+Starting with a one-level update and the kernel, apply Tonelli's theorem to each Borel event $B$ to obtain
+\[
+ \E P_{F(Z)}(B)=\E\!\int K(x,B)P_Z(\dd x)
+ =\int K(x,B)(\E P_Z)(\dd x)=P_{F(z)}(B).
+\]
+This step works for any family. Applying it to the local updates gives two-level existence. Theorem~\ref{th:main} then identifies the Cauchy family, with $F$ holomorphic or antiholomorphic and $F=\Log$ under \eqref{eq:info}. Conversely, two-level existence includes one-level existence, and Theorem~\ref{th:main} supplies exactly the hypotheses needed to construct $K_F$ by Theorem~\ref{th:kernel}. Uniqueness identifies the logarithmic version.
+\end{proof}
+
+Draw $Z$ from a calibrated update, $X$ from $P_Z$ and finally $Y$ from $K(X,\cdot)$. Revealing $Z$ updates both forecasts. All these experiments have the same prior joint law $P_z(\dd x)K(x,\dd y)$.
+
+\clearpage
+\subsection{Preserving kernels for the other families}\label{sec:other}
+We now drop B. A Borel Markov kernel $K$ \emph{preserves} $\mathcal P$ if $P_zK\in\mathcal P$ for all $z\in\HH$. We prescribe no parameter map. The \emph{row} $K(x,\cdot)$ is deterministic if it is a point mass and nondegenerate otherwise. The set of deterministic inputs is Borel, since it is characterized by $K(x,(-\infty,q])\in\{0,1\}$ for every rational $q$.
+
+We use the standardizations in \eqref{eq:families} in the next proposition. A positive affine change of the standardized variable leaves the set of laws and its preserving kernels unchanged.
+
+\begin{proposition}[Preservation at fixed shape]\label{prop:other}
+Let $P_{m,s}$ be the law of $m+sU$, where $U$ has a fixed non-Cauchy density from \eqref{eq:families}. Up to an input null set, the preserving kernels are precisely the following.
+\begin{enumerate}
+\item For Pearson IV or VII, either $K(x,\cdot)$ is a fixed member of the family independent of $x$ or $K(x,\cdot)=\delta_{cx+b}$, where $b\in\R$, $c\ne0$ and $c>0$ whenever $\eta\ne0$.
+\item For standard Gaussian $U$, $K(x,\cdot)=N(cx+b,\tau^2)$, where $b,c\in\R$, $\tau\ge0$ and $c^2+\tau^2>0$. Variance zero denotes a point mass.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Parameter regularity and recovery of rows.}
+Write $P_{m,s}K=P_{u,v}$ with $v>0$. For each threshold $q$,
+\[
+ J_q(m,s)=\int K(x,(-\infty,q])\,s^{-1}f((x-m)/s)\dd x
+              = G_U((q-u)/v),
+\]
+where $G_U$ is the distribution function of $U$. The integral is $C^2$ in the interior. Indeed, in the Pearson case $|f^{(j)}(t)|\le C_j(1+|t|)^{-2\alpha-j}$ for $0\le j\le2$, by differentiating \eqref{eq:families}. On compact parameter sets the density and all parameter derivatives through order two are therefore dominated by $C(1+|x|)^{-2\alpha}$. Gaussian derivatives have an integrable polynomial times Gaussian bound. For $x_1<x_2$, set $r_j=G_U^{-1}(J_{x_j})$. Then
+\[
+        v=(x_2-x_1)/(r_2-r_1),\qquad u=x_1-vr_1 .
+\]
+This proves $C^2$ regularity of $F=(u,v)$ without assuming it.
+
+Each kernel is determined almost everywhere by its action on the family. Indeed, $J_q(m,s)$ tends to $K(m,(-\infty,q])$ at every Lebesgue point of this row evaluation as $s\downarrow0$. To see this, bound $f(t)$ by $C(1+|t|)^{-1-\epsilon}$ for some $\epsilon>0$. Splitting into $|x-m|\le s$ and annuli of radii $2^ks$ to $2^{k+1}s$ bounds the error by a constant times a sum of local mean absolute deviations with summable weights $2^{-k\epsilon}$, plus the innermost deviation. Each tends to zero and is bounded by one. Use rational $q$ to obtain one common exceptional set.
+
+\par\medskip\noindent\emph{Pearson case.}
+Apply the Tonelli argument in the proof of Corollary~\ref{cor:kernel} to the exact local updates from Theorem~\ref{th:one}. This gives both mixture identities without any boundary condition on $F$. Hence \eqref{eq:ortho} holds directly in the present coordinates with
+$\beta=(\eta/2,1-\alpha)^\top\ne0$.
+If $F$ is constant, the fixed output kernel realizes it. Otherwise Lemma~\ref{lem:drift} gives a global affine similarity
+\[
+ F(m,s)=\rho O(m,s)^\top+b_0,\qquad
+ O\beta=\beta,\qquad v=\rho s,\qquad \rho>0.
+\]
+The identity for $v$ forces $O=\operatorname{diag}(\pm1,1)$ and zero vertical translation. The minus sign requires $\beta_1=0$, precisely the symmetric case. Thus $F=(cm+b,|c|s)$ and the deterministic rows in the statement realize it. The recovery argument proves uniqueness.
+
+\par\newpage\noindent\emph{Gaussian case.}
+Use the input variance $t=s^2$ and write the output mean and variance as $u=u(m,t)$ and $V=V(m,t)$. For each real $\xi$ the output characteristic function
+\[
+ h(m,t)=\exp(i\xi u-\xi^2 V/2)
+\]
+is the heat extension of the bounded function $\int e^{i\xi y}K(x,\dd y)$. Divide $h_t=\tfrac12 h_{mm}$ by $h$ to get
+\[
+ i\xi u_t-\tfrac12\xi^2 V_t
+ =\tfrac12\left[i\xi u_{mm}-\tfrac12\xi^2 V_{mm}
+         +(i\xi u_m-\tfrac12\xi^2 V_m)^2\right].
+\]
+The fourth-order coefficient yields $V_m=0$. The next nontrivial coefficients give $V_t=u_m^2$ and $u_t=u_{mm}/2$. For fixed $t$, continuity makes $u_m$ constant in $m$, so $u_{mm}=u_t=0$. Therefore $u=cm+b$ and $V=c^2t+\tau^2$, with $\tau^2\ge0$ by positivity for every $t>0$. The stated Gaussian kernel realizes this map by independent addition of noise, and recovery again gives uniqueness.
+\end{proof}
+
+Compare the multidimensional Feller setting of De Palma et al.\ \cite[Theorem~3.5]{DPMGH}. Here nondegenerate Gaussian inputs suffice to identify Borel kernels almost everywhere.
+
+\begin{table}[!htbp]
+\centering
+\caption{Preserving kernels for the families in \eqref{eq:families}, up to a null set of inputs.}
+\label{tab:families}
+\vspace{5pt}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.26\linewidth}p{.37\linewidth}p{.30\linewidth}@{}}
+\toprule
+\textbf{Family} & \textbf{Conditional law at $x$} & \textbf{Restrictions}\\
+\midrule
+Gaussian & $N(cx+b,\tau^2)$ & $\tau\ge0$, $c^2+\tau^2>0$\\
+Pearson IV\newline $(\eta\ne0)$ & Fixed family member or $\delta_{cx+b}$ & $c>0$ for affine maps\\
+Pearson VII\newline $(\eta=0,\ \alpha\ne1)$ & Fixed family member or $\delta_{cx+b}$ & $c\ne0$ for affine maps\\
+Cauchy & $\cau_{F^*(x)}$, with $\cau_a=\delta_a$ for $a\in\R$ & $F:\HH\to\HH$ holomorphic or antiholomorphic\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Identifying the family from conditional laws}\label{sec:rows}
+Table~\ref{tab:families} shows how to identify the family without prescribing a parameter map.
+
+\begin{theorem}[Deterministic and nondegenerate rows]\label{th:rows}
+Assume A and exact or infinitesimal one-level consistency at every state.
+\begin{enumerate}
+\item The family is Cauchy if and only if some preserving kernel has deterministic and nondegenerate rows on respective sets of positive Lebesgue measure.
+\item If a preserving kernel has $K(x,\cdot)=\delta_{\log x}$ on a set of positive measure in $(0,\infty)$, then $P_z=\cau_z$ for all $z$ and \eqref{eq:logkernel} holds almost everywhere.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Theorem~\ref{th:one} restricts the families to \eqref{eq:families}. Outside the Cauchy case, Proposition~\ref{prop:other} gives either a fixed nondegenerate law, a deterministic affine map, or a Gaussian channel with constant positive variance. None can have both kinds of rows on sets of positive measure. The Cauchy kernel \eqref{eq:logkernel} has one kind on each half-line.
+
+For part~2, the prescribed rows leave only the affine possibility among non-Cauchy families. By strict concavity, $\log x$ agrees with an affine function at most twice. Thus the family is Cauchy, and Corollary~\ref{cor:log} determines the kernel.
+\end{proof}
+
+\subsection{Relation to earlier characterizations}
+\headword{Deterministic maps.}
+In Theorem~\ref{th:kernel}, $K_F$ is deterministic precisely when $F^*$ is real almost everywhere. In disk coordinates the corresponding holomorphic map is inner, after conjugation in the antiholomorphic case. This recovers the deterministic characterization of Letac \cite{Letac} in boundary-value form. The necessity argument also has a direct antecedent. In \cite[p.~281, lemma and eq.~(5)]{Letac}, replacing $e^{itf(x)}$ by $\int e^{ity}K(x,\dd y)$ gives the Poisson integral $e^{itF(z)}$ for every $t>0$. Letac's lemma applies to $iF$. The Cayley proof above reads off $F$ by a single-valued inverse. Of the three conditions on p.~82 of \cite{Letac81}, the requirement of real boundary values is exactly what randomization relaxes.
+
+\headword{Composition operators.}
+For holomorphic $F$, Elliott's Aleksandrov operator sends the Poisson density $p_z$ to $p_{F(z)}$ almost everywhere \cite[preprint, \S2.1]{Elliott}. The dual identity here is
+\[
+             \int g\dd\cau_{F(z)}=\int K_F g\dd\cau_z.
+\]
+For a bounded harmonic function $f$ and a holomorphic self-map $\varphi$ of the disk, Izuchi and Izuchi \cite[pp.~138--139]{Izuchi} give the following identity almost everywhere on the circle, with stars denoting radial limits.
+\[
+ (f\circ\varphi)^* =
+ \begin{cases}
+ f(\varphi^*) & \text{if }|\varphi^*|<1,\\
+ f^*(\varphi^*) & \text{if }|\varphi^*|=1.
+ \end{cases}
+\]
+These are the two cases in \eqref{eq:kernel}. Our classification reformulates these results and Letac's argument, with common null sets, composition and the two partial-data criteria made explicit.
+
+\headword{The Pick-function transition kernel.}
+Letac and Malouche \cite[eqs.~(1)--(3), pp.~439--440]{LM} associate to a Pick function $\varphi$ with linear coefficient one at infinity a transition probability satisfying
+\[
+       \int \frac{p(y,\dd x)}{z-x}=\frac{1}{\varphi(z)-y}.
+\]
+For $\varphi(z)=z+a+ib$ with $a\in\R$ and $b>0$, their example gives $p(y,\cdot)=\cau_{y-a+ib}$, while \eqref{eq:kernel} gives $K_\varphi(y,\cdot)=\cau_{y+a+ib}$. The logarithm itself has linear coefficient zero, since $\Log(it)/(it)\to0$ as $t\to\infty$.
+
+\section{Application to the exponential Abel equation}\label{sec:abel}
+We now take $F=\Log$ and add a phase observable. A phase records position within one exponential step, so the real states $x$ and $e^x$ represent the same phase. The continuation rule below is an additional assumption. Its role is to determine a law on phases from which the normalized Kneser function can be recovered.
+
+\subsection{A cell and a continuation rule}
+Let $L=a+id$ be the fixed point of $\Log$ in $\HH$, and $q_e=e^a=|L|$. Indeed $a=d\cot d$ and $d\in(0,\pi)$ solves
+\[
+ \log(d/\sin d)-d\cot d=0 .
+\]
+The left side has derivative $((d\cot d-1)^2+d^2)/d$, limit $-1$ at zero, and a positive value at $\pi/2$. Thus $0<d<\pi/2$ and $0<a<1<q_e$. Use the cell
+\[
+ \mathcal Q=\{z=m+is:m\ge a,\ s\ge0,\ |z|\le q_e\}\setminus\{L\}.
+\]
+In the interior this selects states with median $m$ at least $a$ and transformed median $\log|z|$ at most $a$. The sides are
+\[
+ \gamma_1(t)=a+it,\qquad \gamma_2(t)=e^{\gamma_1(t)}=q_e e^{it},\qquad 0\le t<d .
+\]
+Identify $\gamma_2(t)$ with $\gamma_1(t)$, including $q_e$ with $a$. Write $M$ for the quotient and $\Gamma=[a,q_e]/(a\sim q_e)$ for its boundary circle. Near the seam keep the straight side in its original coordinate and use $\Log$ on the circular side. The two halves give a disk, or a half-disk at the boundary, with analytic transition maps. After side identification the cell with its tip deleted is topologically a punctured closed disk. For example, map the closed cell to a triangle with corresponding side points at the same height, then identify the ends of each horizontal interval.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.03cm,y=2.03cm,>=stealth,font=\small]
+\def\a{0.31813}\def\rad{1.37456}
+\fill[sea!7] (\a,0)--(\rad,0) arc(0:76.61796:1.37456)--cycle;
+\draw[->,black!55] (0,-.09)--(0,1.57) node[above] {$s$};
+\draw[->,black!55] (-.05,0)--(1.71,0) node[right] {$m$};
+\draw[ultra thick,sea] (\a,0)--(\a,1.33724);
+\draw[ultra thick,rust] (\rad,0) arc(0:76.61796:1.37456);
+\draw[thick,ink] (\a,0)--(\rad,0);
+\draw[dashed,black!55] (32:1.37456)--(\a,.55851);
+\draw[sea,thin] (-.075,.69)--(\a,.55851);
+\node[sea,anchor=east,inner sep=1pt] at (-.075,.69) {$\gamma_1(t)$};
+\fill[sea] (\a,.55851) circle(1.6pt);
+\fill[rust] (32:1.37456) circle(1.6pt) node[right] {$\gamma_2(t)$};
+\draw[fill=white] (\a,1.33724) circle(2pt) node[above right] {$L$};
+\node at (.73,.29) {$\mathcal Q$};
+\node[below] at (\a,0) {$a$};
+\node[below] at (\rad,0) {$q_e$};
+\draw[->,thick,ink] (1.89,.69) -- (3.11,.69) node[midway,above] {\footnotesize glue the sides};
+\node[below] at (2.5,.67) {\footnotesize $\Log \gamma_2(t)=\gamma_1(t)$};
+\begin{scope}[shift={(4.21,.69)}]
+\fill[sea!7] (0,0) circle(.73);
+\draw[thick,ink] (0,0) circle(.73);
+\draw[very thick,sea] (.03,0)--(.73,0);
+\fill[ink] (.73,0) circle(1.6pt) node[right] {$[a]=[q_e]$};
+\draw[fill=white] (0,0) circle(2pt) node[left] {$o$};
+\node[above] at (0,.73) {$\Gamma$};
+\node[below] at (0,-.73) {\footnotesize topological model};
+\end{scope}
+\end{tikzpicture}
+\caption{The paired edges describe one seam. Its image is drawn schematically. The missing point $o$ is filled in Lemma~\ref{lem:end}.}
+\label{fig:cell}
+\end{figure}
+
+\paragraph{Phase consistency.}
+A phase forecast is a weakly continuous map $p\mapsto\nu_p$ from all of $M$, including its interior and boundary, into probability laws on $\Gamma$, with $\nu_{[y]}=\delta_{[y]}$ on $\Gamma$. At each interior point, including the seam, use the indicated chart and denote its coordinate by $z$. In the seam chart an arc-side representative $w$ has forecast coordinate $z=\Log w$, while a straight-side representative keeps its own coordinate. Thus $\gamma_2(t)$ and its one-step image $\gamma_1(t)$ describe the same phase state. The index of the reporting level is discarded here. Require one sequence of local two-level updates in that chart such that, writing $p_j$ for the points of coordinate $Z_j$,
+\begin{equation}\label{eq:phase}
+                        \E\nu_{p_j}=\nu_p .
+\end{equation}
+Only the tail of the sequence needs to lie in the chart. One may instead allow infinitesimal two-level updates and an error $o(h_j)$ in \eqref{eq:phase} against each fixed continuous real test on $\Gamma$. This condition concerns local transitions on $M$. A global invariance identity at every $z\in\HH$ would be a different condition.
+
+\begin{lemma}[Continuation and harmonicity]\label{lem:phase}
+For weakly continuous forecasts with the specified boundary values, either version of the phase rule is equivalent to harmonicity of $h_g(p)=\int_\Gamma g\dd\nu_p$ in the interior of $M$ for every real $g\in C(\Gamma)$.
+\end{lemma}
+\begin{proof}
+On a closed coordinate disk in the interior let $H$ be the harmonic extension of the boundary values of $h_g$. By \eqref{eq:iso}, at each interior point $\E H(Z_j)-H(z)=o(h_j)$ in chart notation. If $h_g-H$ is positive somewhere, then $h_g-H+\varepsilon|z|^2$ attains its maximum at an interior point for sufficiently small fixed $\varepsilon>0$. At that point its expected increment along the given sequence is $\varepsilon h_j+o(h_j)>0$, a contradiction. Apply the same argument to $-h_g$. Conversely, sufficiently small uniform circles in each chart reproduce all harmonic tests and satisfy both exact mixture identities.
+\end{proof}
+
+\begin{remark}[Stopping at a seam]
+Matching the values on paired sides is insufficient. On the unglued closed cell prescribe the point masses on the base and, at each of the two points of parameter $t$, prescribe
+$(1-t/d)\delta_{[a]}+(t/d)\sigma$
+for an arbitrary probability $\sigma$ on $\Gamma$. Give the vertex the value $\sigma$. The data are weakly continuous. Integrating them against the ordinary Dirichlet harmonic measure of this Jordan domain gives forecasts harmonic off the seam, with matching side values and arbitrary vertex law. Requiring updates at the seam rules out this freedom.
+\end{remark}
+
+\subsection{Filling the end and identifying its law}
+\begin{lemma}[The missing point]\label{lem:end}
+The surface $M$ admits a one-point conformal filling $M^+=M\cup\{o\}$ with analytic boundary. It is conformally a closed disk, and there is a unique such coordinate $\Psi$ with $\Psi(o)=0$ and $\Psi([1])=1$.
+\end{lemma}
+\begin{proof}
+We give the local argument for $b=e$ in the notation of the cell, following \cite[\S3.1, eq.~(3.2)]{Abel}. Koenigs linearization gives a coordinate $\chi$ with $\chi(L)=0$, $\chi'(L)=1$ and $\chi(e^z)=L\chi(z)$ whenever both arguments are sufficiently near $L$. On the cell the limiting arguments of $\chi$ along $\gamma_1$ and $\gamma_2$ are $-\pi/2$ and $-\pi/2+d$. Choose a continuous argument in this sector. The difference of the logarithms on the paired sides is $L$, since $\Log L=L$ and the limiting argument difference is $d$. Hence
+\[
+                  w=\frac{\log\chi(z)}{L},\qquad w(\gamma_2(t))=w(\gamma_1(t))+1
+\]
+near the end. The logarithm is single valued and injective in the chosen cut neighborhood. Along $\gamma_1$,
+\[
+ \im w=-\frac{d}{q_e^2}\log(d-t)+O(1),\qquad
+ \frac{d}{dt}\im w=\frac{d}{q_e^2(d-t)}+O(1),
+\]
+by the analytic expansion of $\chi$ there. The heights on $\gamma_2$ agree. Truncate the neighborhood by a transverse arc away from $L$. Its image is bounded. At each sufficiently large height the only two boundary crossings are the paired points. The horizontal section is bounded since $d\re w+a\im w=\arg\chi$ stays bounded. It is therefore exactly the interval between the crossings, of width one. Consequently $\exp(2\pi i w)$ gives a one-to-one punctured disk coordinate after gluing. The transition is holomorphic across the seam by the local functional equation.
+
+Fill the puncture by zero. The result is a topological closed disk with analytic boundary. Its conformal double is a compact genus-zero surface, hence a sphere. The reflection fixes the boundary pointwise and becomes conjugation after sending three distinct fixed points to $0,1,\infty$. One half is a disk. The two normalizations fix its remaining automorphisms.
+\end{proof}
+
+\begin{theorem}[Phase law and Kneser normalization]\label{th:phase}
+Under the logarithmic case of Theorem~\ref{th:main}, the cell and phase rule determine exactly one phase forecast. As $p$ approaches the missing point, $\nu_p$ converges in total variation to the pullback $\nu_o$ of uniform angular measure by $\Psi|_\Gamma$. Let $Y\in[a,q_e)$ represent a phase of law $\nu_o$ and set
+\[
+             X=Y\ \text{if }Y<1,\qquad X=\log Y\ \text{if }Y\ge1 .
+\]
+Then, for the real Kneser Abel function normalized by $\SK(1)=0$,
+\begin{equation}\label{eq:final}
+                     \Prob(X\le x)=1+\SK(x),\qquad 0\le x\le1.
+\end{equation}
+Equivalently, among continuous strictly increasing real functions $S$ satisfying $S(e^x)=S(x)+1$ and $S(1)=0$, precisely $\SK$ makes $1+S(X)$ uniform on $[0,1]$.
+\end{theorem}
+\begin{proof}
+Each $h_g$ in Lemma~\ref{lem:phase} is bounded by $\|g\|_\infty$. Its isolated puncture is removable. The Dirichlet problem on the filled disk then has a unique solution for each $g$. Conversely, harmonic measure gives all these solutions and satisfies the phase rule. In disk coordinates with $\zeta=\Psi(p)$ its density relative to normalized angular measure is
+\[
+                 \frac{1-|\zeta|^2}{|e^{i\theta}-\zeta|^2}.
+\]
+Uniform convergence to one as $\zeta\to0$ proves the asserted convergence. No Abel function has entered the definition or the uniqueness of this law.
+
+To identify the law, use the quotient of \cite[\S3]{Abel} at base $e$. Our cell $\mathcal Q$ is the upper half of its initial region, including the real segment. The side pairing and seam charts agree. The identity between the two punctured surfaces and its inverse extend over the missing point by removability. Thus the two conformal fillings agree.
+
+The uniformizing map of \cite[\S3.2, eq.~(3.3)]{Abel} takes the upper half of the filled quotient onto the disk, its upper end to zero and its real boundary to the unit circle. Choose its boundary normalization at $1\in[a,q_e]$. By \cite[Theorem~C and \S7.2]{Abel}, the corresponding Abel coordinate is $\SK$. Hence the normalized disk coordinate of Lemma~\ref{lem:end} satisfies
+\[
+                   \Psi([z])=\exp(2\pi i\SK(z))
+                   \qquad(z\in\mathcal Q).
+\]
+
+Folding $Y$ into $[0,1)$ preserves $\exp(2\pi i\SK)$ by the Abel identity. The increasing function $\SK$ runs from $-1$ to $0$ on this interval. Thus $1+\SK(X)$ is uniform, giving \eqref{eq:final}. Conversely uniformity of $1+S(X)$ and strict monotonicity imply $1+S(x)=\Prob(X\le x)$ there. The Abel equation propagates equality to all real $x$ by exponentiation for $x<0$ and repeated logarithms for $x>1$.
+\end{proof}
+
+\begin{corollary}[Rate at the end]\label{cor:rate}
+Take total variation to be the supremum of the absolute difference on measurable events. For an interior point $p$ represented by $z$ in the cell, let $\rho=|\Psi(p)|$. Then
+\[
+ d_{\rm TV}(\nu_p,\nu_o)=\frac{2}{\pi}\arcsin\rho
+ \ \asymp\ |z-L|^{\,2\pi d/q_e^2}\qquad (z\to L).
+\]
+The comparison constants can be chosen independently of the direction of approach within the cell.
+\end{corollary}
+\begin{proof}
+Rotate the disk so that $\Psi(p)=\rho>0$. The Poisson density relative to uniform measure exceeds one exactly on $|\theta|<\theta_0=\arccos\rho$. The difference of the two probabilities of this arc equals
+\[
+ \frac{2}{\pi}\arctan\left(\frac{1+\rho}{1-\rho}\tan\frac{\theta_0}{2}\right)
+ -\frac{\theta_0}{\pi}
+ =1-\frac{2\theta_0}{\pi}.
+\]
+Here the integral uses the substitution $\tan(\theta/2)$, and the last equality uses $\rho=\cos\theta_0$. The zero case follows by continuity. In the chart of Lemma~\ref{lem:end} the coordinate $\Psi$ has a simple zero at the origin, so its modulus is comparable to
+\[
+ |e^{2\pi i w}|=|\chi(z)|^{2\pi d/q_e^2}
+                   \exp\left(-\frac{2\pi a}{q_e^2}\arg\chi(z)\right).
+\]
+The chosen argument is bounded and $\chi'(L)=1$, giving the estimate. The exponent is $\kappa$ in \cite[eq.~(3.2)]{Abel} at $b=e$, since $\theta=d$ and $\mu=\Log L=L$ in that notation.
+\end{proof}
+
+\subsection{Changing the unit of information}\label{sec:base}
+Replace $I(e^{-1})=1$ in \eqref{eq:info} by $I(b^{-1})=1$ for a fixed $b>1$. With $\lambda=\log b$, the same additive argument gives $I(p)=-(\log p)/\lambda$. Multiplying the second observation by $\lambda$ scales both of its quartile coordinates by $\lambda$ and preserves the mixture identities. Theorem~\ref{th:main} now gives $F_b(z)=\Log z/\lambda$. By \eqref{eq:logkernel} the corresponding conditional noise on negative inputs has Cauchy scale $\pi/\lambda$. This change of units works for every $b>1$. For the phase construction we assume
+\[
+                         b>b_*:=e^{1/e}.
+\]
+
+Let $L_b=a_b+i d_b$ be the upper fixed point of $F_b$ and put $q_b=|L_b|=b^{a_b}$. By \cite[eq.~(1.1)]{Abel}, $0<\lambda d_b<\pi$. Use the cell
+\[
+ \mathcal Q_b=\{z\in\C:\re z\ge a_b,\ \im z\ge0,\ |z|\le q_b\}\setminus\{L_b\}
+\]
+and identify $a_b+it$ with $b^{a_b+it}$ for $0\le t<d_b$. The seam chart uses $F_b$ on the circular side. Write $M_b$ for the quotient, $\Gamma_b$ for its boundary and $o_b$ for the filled point. Impose the phase rule in these charts with $F_b$ as the second map.
+
+\begin{theorem}[Phase law for variable bases]\label{th:base}
+For each $b>b_*$ there is a unique phase forecast satisfying the phase rule on $M_b$. Its limit at $o_b$ in total variation is harmonic measure there. Represent a phase drawn from this limiting law by its unique real representative $X_b\in[0,1)$ under the identification $y\sim b^y$. Then
+\begin{equation}\label{eq:phasebase}
+ G_b(x):=\Prob(X_b\le x)=1+A_b(x),\qquad
+ g_b(x):=A_b'(x),\qquad 0\le x\le1 ,
+\end{equation}
+where $A_b$ is the normalized Kneser Abel function, $A_b(1)=0$. The density $g_b$ is $G_b'$ on $(0,1)$, extended continuously to the endpoints. The functions $G_b,g_b$ are jointly real analytic in $(b,x)$ on the indicated strip, in the sense of local analytic extension, and $g_b>0$.
+\end{theorem}
+\begin{proof}
+The argument of Lemma~\ref{lem:phase} applies because the change of units preserves \eqref{eq:iso}. The upper half of the quotient in \cite[\S3]{Abel} gives the filled disk. Bounded harmonic tests extend over $o_b$, and the Poisson density tends uniformly to one there. As in Theorem~\ref{th:phase}, the map $[y]\mapsto\exp(2\pi i A_b(y))$ sends the limiting law to uniform angular measure. The normalization $A_b(1)=0$ is imposed after real continuation \cite[Theorem~C and \S7.2]{Abel}. This order matters. For $b>e^{\pi/2}$ one has $a_b<0$ and $q_b<1$, so $1$ lies outside the cell. Changing the additive constant only rotates the circle and leaves uniform measure invariant.
+
+For the choice of representative, note that $y\mapsto b^y$ is strictly increasing and lies above the diagonal, since $(\log y)/y\le1/e$ for $y>0$. The intervals $[0,1)$ and $[a_b,q_b)$ each have the form $[c,b^c)$. Each equivalence class meets each interval exactly once. For $y<c$ apply $y\mapsto b^y$, and for $y\ge b^c$ apply the real inverse $y\mapsto(\log y)/\lambda$. Neither step skips the interval, and infinite iteration before entry would give a real fixed point. Strict increase along the forward orbit gives uniqueness. These piecewise continuous operations also give a measurable choice.
+
+For $b=e$, this is the folding in Theorem~\ref{th:phase}, including the assignment of $1$ to $0$. The Abel identity preserves the angular coordinate under all these steps. Since $A_b$ increases from $-1$ to $0$ on $[0,1]$, $1+A_b(X_b)$ is uniform on $[0,1]$. This proves \eqref{eq:phasebase}. The regularity and positivity follow from \cite[Theorem~D]{Abel}.
+\end{proof}
+
+\clearpage\subsection{Large bases and the density at the endpoint}
+As $b$ grows, the phase law on $[0,1)$ concentrates near zero. On each fixed interval $[c,1]$ away from zero, the conditional law becomes uniform on a logarithmic scale.
+
+\begin{corollary}[Conditional law away from zero]\label{cor:tail}
+Put $k_b=g_b(1)$ and fix $0<c<1$. As $b\to\infty$, $k_b\to0$ and
+\begin{align}
+ \Prob(X_b\ge c)&=k_b\log(1/c)\bigl(1+O_c((\log\log b)^{-1})\bigr),\label{eq:tail}\\
+ d_{\rm TV}\left(\law(X_b\mid X_b\ge c),
+       \frac{\mathbf 1_{[c,1]}(x)}{x\log(1/c)}\dd x\right)
+       &=O_c((\log\log b)^{-1}).\label{eq:conditional}
+\end{align}
+Thus $X_b$ converges in distribution to the point mass at zero, while the conditional law of $\log X_b$ given $X_b\ge c$ tends to the uniform law on $[\log c,0]$.
+\end{corollary}
+\begin{proof}
+Differentiating $A_b(b^x)=A_b(x)+1$ at zero gives $k_b=A_b'(0)/\lambda$. With $R_b=\lambda q_b\sim\log\log b$, \cite[Theorem~E, eq.~(1.8)]{Abel} gives $k_b\to0$ and
+\[
+ g_b(x)=\frac{k_b}{x}\bigl(1+O_c(R_b^{-1})\bigr)
+ \qquad(c\le x\le1).
+\]
+Integration gives \eqref{eq:tail}. Dividing by this tail probability gives a conditional density whose ratio to $1/(x\log(1/c))$ is uniformly $1+O_c(R_b^{-1})$. Integrating the absolute difference proves \eqref{eq:conditional}.
+\end{proof}
+
+\headword{What the endpoint density determines.}
+Write $T_b=A_b^{-1}$ as in \cite{Abel}, with the prime denoting differentiation in height. By \eqref{eq:phasebase}, $G_b$ is a strictly increasing bijection of $[0,1]$ onto itself. The quantile function of $X_b$ therefore satisfies
+\[
+ G_b^{-1}(u)=T_b(u-1)\quad(0<u<1),\qquad
+ (G_b^{-1})'(1-)=T_b'(0)=\frac{1}{g_b(1)}.
+\]
+Here $G_b^{-1}(1)=1$ by continuity. Differentiating $T_b(t+1)=b^{T_b(t)}$ at $t=0$ therefore yields
+\begin{equation}\label{eq:endpoint}
+                 T_b'(1)=b\log b\,T_b'(0)=\frac{b\log b}{g_b(1)} .
+\end{equation}
+Equivalently, the probability assigned to the interval $(1-\varepsilon,1]$ determines the height derivative through the limit
+\[
+              T_b'(1)=b\log b\,\lim_{\varepsilon\downarrow0}
+                     \frac{\varepsilon}{\Prob(X_b>1-\varepsilon)} .
+\]
+Thus $g_b(1)=k_b$ in \cite[Theorem~E]{Abel} and $T_b'(1)=v(b)$ in \cite[\S9]{Pairs}. In our notation the fields of \cite[eqs.~(2), (5)--(6)]{Pairs} are
+\[
+ X_n^{\rm Lie}=\frac{T_b'(n)}{\partial_b T_b(n)}\,\partial_b,\qquad n=1,2,\ldots .
+\]
+Their denominators are derivatives of the integer towers. Their numerators follow from \eqref{eq:endpoint} by $T_b'(n+1)=(\log b)T_b(n+1)T_b'(n)$. Thus the single function $b\mapsto g_b(1)$ determines the whole sequence of fields. The fields at any two distinct positive integer heights generate an infinite-dimensional real Lie algebra on every nonempty open subinterval of $(b_*,\infty)$ by \cite[Theorem~5]{Pairs}.
+
+\clearpage\section{Discussion}
+In Theorem~\ref{th:main}, a common signal makes the local operators at the two states proportional under the chain rule. Non-affine real boundary values then force the Cauchy law. In Theorem~\ref{th:rows}, a single observation kernel takes the place of the second local update. Deterministic behavior on some inputs and nondegenerate behavior on others identify the family without a smoothness hypothesis on the parameter map.
+
+Table~\ref{tab:families} also explains the role of the boundary assumption in Theorem~\ref{th:main}. In Gaussian mean and standard deviation coordinates, adding independent $N(0,\tau^2)$ noise with $\tau>0$ induces the nonlinear map
+\[
+             F(m,\sigma)=(m,\sqrt{\sigma^2+\tau^2}).
+\]
+This map preserves every exact first-level mixture but has positive output scale even at the input boundary. Its kernel $N(x,\tau^2)$ has nondegenerate rows at every input, so it cannot satisfy both row conditions in Theorem~\ref{th:rows}.
+
+The information unit fixes the base in Section~\ref{sec:base}. The additional phase rule fixes the distribution of a representative within one step. The conditional limit in Corollary~\ref{cor:tail} describes a rare event, since its conditioning probability tends to zero. It gives no uniform approximation down to $x=0$.
+
+Two questions remain. Which kernels are possible if the Pearson shape parameters may change with the state? And can the forecast model itself select the phase cell and the continuation rule of Section~\ref{sec:abel}? The logarithmic kernel acts on observations, while the side identification acts on forecast states. The argument for the phase law uses the latter operation.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\small\raggedright
+\textbf{AI use disclosure.} The author originated the research questions and the underlying conceptual ideas. The author used OpenAI's ChatGPT (GPT-6.3 Astra) for most of the proof development and manuscript preparation. The author reviewed the final manuscript and takes full responsibility for its contents.
+\end{minipage}\par
+
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{99}
+\markboth{References}{References}\small\setlength{\itemsep}{4pt}
+\bibitem{Abel}
+\ifx\paperauthor\empty\else \paperauthor. \fi
+\emph{Abel functions for exponential maps: Kneser's construction, sharp growth and analytic dependence}. Preprint, version 1.0.0, 2026. \href{https://github.com/etsuokato/kneser-tetration/blob/v1.0.0/abel.pdf}{\textsf{PDF}}.
+\bibitem{Pairs}
+\ifx\paperauthor\empty\else \paperauthor. \fi
+\emph{Lie algebras generated by tetration at integer heights: exceptional pairs and the Kneser case}. Preprint, version 1.0.0, 2026. \href{https://github.com/etsuokato/kneser-tetration/blob/v1.0.0/pairs.pdf}{\textsf{PDF}}.
+\bibitem{ABR}
+S.~Axler, P.~Bourdon and W.~Ramey.
+\emph{Harmonic Function Theory}, 2nd ed., Graduate Texts in Mathematics 137, Springer, 2001.
+\href{https://www.axler.net/HFT.pdf}{\textsf{Author's edition}}.
+\bibitem{BCFY}
+P.~Baldi, E.~Casadio Tarabusi, A.~Fig\`a-Talamanca and M.~Yor.
+Non-symmetric hitting distributions on the hyperbolic half-plane and subordinated perpetuities.
+\emph{Rev. Mat. Iberoamericana} \textbf{17} (2001), 587--605. \doi{10.4171/RMI/305}.
+\bibitem{BCD}
+A.~Bernard, E.~A.~Campbell and A.~M.~Davie.
+Brownian motion and generalized analytic and inner functions.
+\emph{Ann. Inst. Fourier} \textbf{29} (1979), no.~1, 207--228. \doi{10.5802/aif.735}.
+\bibitem{Danielyan}
+A.~Danielyan. The radial limits and boundary uniqueness.
+\emph{C. R. Math.} \textbf{362} (2024), 1147--1153. \doi{10.5802/crmath.609}.
+\bibitem{DPMGH}
+G.~De Palma, A.~Mari, V.~Giovannetti and A.~S.~Holevo.
+Normal form decomposition for Gaussian-to-Gaussian superoperators.
+\emph{J. Math. Phys.} \textbf{56} (2015), 052202. \doi{10.1063/1.4921265}.
+\bibitem{Elliott}
+S.~Elliott. Adjoints of composition operators on Hardy spaces of the half-plane.
+\emph{J. Funct. Anal.} \textbf{256} (2009), 4162--4186. \doi{10.1016/j.jfa.2008.11.025}. \href{https://arxiv.org/abs/0810.2184}{\textsf{arXiv:0810.2184}}.
+\bibitem{FS}
+J.~L.~Forman and M.~S{\o}rensen.
+The Pearson diffusions: A class of statistically tractable diffusion processes.
+\emph{Scand. J. Stat.} \textbf{35} (2008), 438--465. \doi{10.1111/j.1467-9469.2007.00592.x}.
+\bibitem{Fuglede}
+B.~Fuglede. Harmonic morphisms between Riemannian manifolds.
+\emph{Ann. Inst. Fourier} \textbf{28} (1978), no.~2, 107--144. \doi{10.5802/aif.691}.
+\bibitem{GS}
+R.~K.~Getoor and M.~J.~Sharpe. Conformal martingales.
+\emph{Invent. Math.} \textbf{16} (1972), 271--308. \doi{10.1007/BF01425714}.
+\bibitem{Ishihara}
+T.~Ishihara. A mapping of Riemannian manifolds which preserves harmonic functions.
+\emph{J. Math. Kyoto Univ.} \textbf{19} (1979), 215--229.
+\bibitem{Izuchi}
+K.~J.~Izuchi and K.~H.~Izuchi. Essential norms of linear combinations of composition operators on $h^\infty$.
+\emph{J. Korean Math. Soc.} \textbf{50} (2013), 137--159. \doi{10.4134/JKMS.2013.50.1.137}.
+\bibitem{KG}
+E.~Kamenica and M.~Gentzkow. Bayesian persuasion.
+\emph{Amer. Econ. Rev.} \textbf{101} (2011), 2590--2615. \doi{10.1257/aer.101.6.2590}.
+\bibitem{Kneser}
+H.~Kneser. Reelle analytische L\"osungen der Gleichung $\vartheta(\vartheta(x))=e^x$ und verwandter Funktionalgleichungen.
+\emph{J. Reine Angew. Math.} \textbf{187} (1950), 56--67. \doi{10.1515/crll.1950.187.56}.
+\bibitem{Knight}
+F.~B.~Knight. A characterization of the Cauchy type.
+\emph{Proc. Amer. Math. Soc.} \textbf{55} (1976), 130--135. \doi{10.1090/S0002-9939-1976-0394803-6}.
+\bibitem{Letac}
+G.~Letac. Which functions preserve Cauchy laws?
+\emph{Proc. Amer. Math. Soc.} \textbf{67} (1977), 277--286. \doi{10.1090/S0002-9939-1977-0584393-8}.
+\bibitem{Letac81}
+G.~Letac. La pr\'eservation des trajectoires du mouvement brownien et la pr\'eservation des lois de Cauchy.
+\emph{Ann. Sci. Univ. Clermont-Ferrand 2, S\'er. Math.} \textbf{69} (1981), no.~19, 81--85.
+\href{https://www.numdam.org/item/ASCFM_1981__69_19_81_0/}{\textsf{Numdam}}.
+\bibitem{LetacN}
+G.~Letac. Seul le groupe des similitudes-inversions pr\'eserve le type de la loi de Cauchy-conforme de $\R^n$ pour $n>1$.
+\emph{J. Funct. Anal.} \textbf{68} (1986), 43--54. \doi{10.1016/0022-1236(86)90056-X}.
+\bibitem{LM}
+G.~Letac and D.~Malouche. The Markov chain associated to a Pick function.
+\emph{Probab. Theory Relat. Fields} \textbf{118} (2000), 439--454. \doi{10.1007/s004400000087}.
+\bibitem{McC}
+P.~McCullagh. M\"obius transformation and Cauchy parameter estimation.
+\emph{Ann. Statist.} \textbf{24} (1996), 787--808. \doi{10.1214/aos/1032894465}.
+\bibitem{Mityagin}
+B.~S.~Mityagin. The zero set of a real analytic function.
+\emph{Math. Notes} \textbf{107} (2020), 529--530. \doi{10.1134/S0001434620030189}.
+\bibitem{OC}
+B.~{\O}ksendal and L.~Csink.
+Stochastic harmonic morphisms: Functions mapping the paths of one diffusion into the paths of another.
+\emph{Ann. Inst. Fourier} \textbf{33} (1983), no.~2, 219--240. \doi{10.5802/aif.925}.
+\bibitem{PC}
+W.~Paulsen and S.~Cowgill. Solving $F(z+1)=b^{F(z)}$ in the complex plane.
+\emph{Adv. Comput. Math.} \textbf{43} (2017), 1261--1282. \doi{10.1007/s10444-017-9524-1}.
+\bibitem{TK}
+H.~Trappmann and D.~Kouznetsov. Uniqueness of holomorphic Abel functions at a complex fixed point pair.
+\emph{Aequationes Math.} \textbf{81} (2011), 65--76. \doi{10.1007/s00010-010-0021-6}. \href{https://arxiv.org/abs/1006.3981}{\textsf{arXiv:1006.3981}}.
+\end{thebibliography}
+\end{document}

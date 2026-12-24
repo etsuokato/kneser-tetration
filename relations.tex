@@ -1,0 +1,961 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Etsuo Kato. Manuscript version 1.0.0.
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. No external bibliography is required.
+\newcommand*{\AuthorName}{Etsuo Kato}
+\newcommand*{\Affiliation}{}
+\newcommand*{\EmailAddress}{}
+\newcommand*{\AcknowledgementsText}{}
+\newcommand*{\RevisionDate}{24 December 2026}
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=27mm,bottom=25mm,headheight=23pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,enumitem,fancyhdr,xcolor}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{teal}{HTML}{00635E}
+\definecolor{slate}{HTML}{435C6F}
+\usepackage[unicode,colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Linear relations associated with integer tetration: Polynomial independence and algebraic rigidity},
+ pdfauthor={\AuthorName}]{hyperref}
+
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}Linear relations associated with integer tetration}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Preprint v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate}\leaders\hrule height .35pt\hfill}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3pt plus 1pt}
+\renewcommand{\baselinestretch}{1.12}
+\setlength{\emergencystretch}{1.6em}
+\setlist[enumerate]{leftmargin=2.2em,topsep=3pt,itemsep=2pt,parsep=0pt}
+\raggedbottom
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.2ex plus -.4ex}{1.2ex}{\sffamily\Large\bfseries\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-1.7ex plus -.4ex}{.7ex}{\sffamily\large\bfseries\color{ink}}}
+\makeatother
+\newtheoremstyle{paper}{8pt}{7pt}{\normalfont}{}{\sffamily\bfseries\color{teal}}{.}{.55em}%
+ {\thmname{#1}\thmnumber{ #2}\thmnote{ \textnormal{\sffamily(#3)}}}
+\theoremstyle{paper}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{cor}[main]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\wt}{\omega}
+\newcommand{\pair}[2]{(#1,#2)}
+\newcommand{\term}[1]{\textsf{\textbf{\color{teal}#1}}}
+\hyphenation{algebraically rational Proposition evaluated relations}
+\AtBeginDocument{\lefthyphenmin=2 \righthyphenmin=3 \hyphenpenalty=600 }
+\begin{document}
+\begin{center}
+{\sffamily\small\color{teal}Preprint v1.0.0\quad\textperiodcentered\quad \RevisionDate\quad\textperiodcentered\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\vspace{8pt}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+Linear relations associated with\\integer tetration\par}
+\vspace{5pt}
+{\sffamily\large\color{teal}Polynomial independence and algebraic rigidity\par}
+\vspace{7pt}{\large\AuthorName\par}
+\end{center}
+\begin{quote}\small
+\noindent\term{Abstract.}
+Each pair of positive integer heights of tetration determines a coordinate
+$z_{ij}=1-w_j/w_i$ and a weight $\omega_{ij}=w_i z_{ij}'$, where the $w_i$
+are normalized coefficients of the height vector fields. We classify all
+finite real linear relations among $f(z_{ij})/\omega_{ij}^{p}$ for positive
+integer exponents $p$ and algebraic meromorphic germs $f$. After combining terms
+with the same pair and exponent in any such relation, we find that every
+coefficient is rational and only the pairs $(1,2)$ and $(2,3)$ can occur.
+Their common values form $XY\R[X,Y]$ in two explicit algebraically independent
+functions of the base. Consequently the kernel has dimension $P^2$ for
+$1\le p\le P$ and heights $1,\ldots,N$ with $N\ge3$. Polynomial coefficients
+give a trivial kernel even with no uniform degree bound. For positive rational exponents we obtain a basis of the kernel
+indexed by pairs of positive rationals. In this larger family, rational
+coefficients select exactly the integer indices. A logarithmic example
+shows where the original classification fails beyond algebraic germs.
+\end{quote}
+\noindent{\small\term{Keywords.} Tetration, algebraic functions, linear independence,
+functional equations, vector fields.}
+
+\section{Introduction}
+A question about two vector fields leads to a question about an entire
+family of function spaces. For a smooth interpolation of tetration, the
+fields at positive integer heights have the form $v w_i\,\partial_x$.
+The function $v$ depends on the interpolation, whereas the $w_i$ depend
+only on the integer towers. Under the hypotheses of \cite[Theorem~2]{Kato},
+two heights $i<j$ generate a finite-dimensional Lie algebra precisely when
+\[
+ v^2=\frac{P(z_{ij})}{(w_i z_{ij}')^2},
+ \qquad z_{ij}=1-\frac{w_j}{w_i},\qquad \deg P\le 2 .
+\]
+The three-dimensional spaces on the right have pairwise trivial
+intersections \cite[Proposition~6.1]{Kato}. Pairwise separation alone
+leaves open whether three or more spaces can contribute to a relation.
+For instance, three distinct lines through the origin in a plane meet
+pairwise only at zero.
+
+We prove that the whole family forms a direct sum. This remains true
+when the polynomial degrees are unrestricted and different positive
+denominator exponents occur together. A different phenomenon appears for
+rational functions. Already at exponent one we have
+\begin{equation}\label{example}
+ \frac{z_{12}^2}{q(z_{12})\,\omega_{12}}
+ =\frac{z_{23}(1-z_{23})}{\omega_{23}}=-XY,
+ \qquad q(t)=1+t-t^2,\quad \omega_{ij}=w_i z_{ij}' .
+\end{equation}
+Here $X$ and $Y$ are defined in \eqref{xy}. Squaring \eqref{example}
+gives the obstruction at exponent two relevant to the Lie algebra criterion.
+
+To see why these pairs interact, write $t=z_{12}$ and $u=z_{23}$.
+The tower formulas in Section~\ref{bottom} give
+\[
+ X=\frac{1-u}{u},\qquad Y=\frac{t^2}{(1-t)q(t)},\qquad
+ -\omega_{12}^{-1}=\frac{X}{1-t},\qquad
+ -\omega_{23}^{-1}=\frac{Y}{u^2}.
+\]
+Each reciprocal weight contributes a factor depending on the other
+pair's coordinate. Thus $X^rY^s$ can be produced at exponent $r$ on
+one side and exponent $s$ on the other. Our main result shows that
+these monomials exhaust the common values and that no other pair
+contributes, even with algebraic coefficients.
+
+Two hypotheses govern this rigidity. First, the exponents are integers.
+If we allow positive rational exponents, algebraic coefficients produce
+fractional powers of $X$ and $Y$, whereas rational coefficients still
+produce only integer powers in a common value. Second, the coefficients
+are algebraic. Keeping the exponent fixed at one, we can enlarge the
+one-dimensional space of common values to an infinite-dimensional space
+by adjoining one specific logarithm in each of the two coordinates.
+The heights remain positive integers throughout.
+
+\subsection{Background and approach}
+Pow's formula for the base derivative of a finite tower
+\cite[Section~3.2]{Pow} underlies the normalization used in \cite{Kato}.
+We give a short derivation of the identities needed here. The algebraic
+independence in \cite[Proposition~4.1]{Kato} lets us replace a one-variable
+identity by an identity over a rational function field of several variables.
+This step makes divisors available even when they have no points on the
+real curve traced by the base.
+
+In the theory of abelian functional equations one studies sums of
+one-variable functions evaluated on prescribed maps, as in Pirio's work
+on planar webs \cite{Pirio}. Here the summands carry weights, and the
+number of independent tower variables grows with the largest height.
+After eliminating the higher heights we obtain a question reminiscent of
+the separate polynomiality theorem of Carroll \cite{Carroll} and its
+generalizations by Kiss and Laczkovich \cite{Kiss}. The two representations in our problem
+are identities in a field of algebraic functions. Formal differentiation
+will supply a direct proof without choosing simultaneous analytic branches
+on a product domain.
+
+Sections~\ref{towers} and~\ref{tri} establish the tower identities.
+Sections~\ref{tools} and~\ref{elim} separate the higher pairs.
+Section~\ref{bottom} identifies the remaining relations, and
+Section~\ref{applications} returns to the vector fields.
+Sections~\ref{rationalpowers} and~\ref{log} examine rational exponents
+and logarithmic coefficients, respectively.
+
+\section{Main results}
+Let $I\subset(1,\infty)$ be a nonempty open interval and fix $x_0\in I$.
+With $L=\log x$, put
+\begin{equation}\label{def}
+ T_1=x,\quad T_{n+1}=\exp(LT_n),\qquad
+ a_0=1,\quad a_n=\frac{1}{L^n\prod_{k=1}^{n-1}T_k}\quad(n\ge1).
+\end{equation}
+The empty product is one. Define
+\begin{equation}\label{coords}
+ S_n=\sum_{k=0}^{n-1}a_k,\qquad w_n=S_n^{-1},\qquad
+ z_{ij}=1-\frac{S_i}{S_j},\qquad \omega_{ij}=w_i z_{ij}'\quad(i<j).
+\end{equation}
+All heights are positive integers. We have $0<z_{ij}<1$ and
+$\omega_{ij}<0$ by Section~\ref{tri}.
+
+For $b\in\R$ let $\Alg_b$ be the field of real meromorphic germs at $b$
+algebraic over $\R(t)$. Here a real meromorphic germ is a quotient of real
+analytic germs with nonzero denominator germ. This convention allows poles
+and requires a single meromorphic branch at the marked point. Set
+$b_{ij}=z_{ij}(x_0)$. Substitution $t=z_{ij}(x)$ is injective on
+$\Alg_{b_{ij}}$ by local invertibility. Consider the real linear map
+\begin{equation}\label{map}
+ \Phi:\bigoplus_{i<j,\ p\ge1}\Alg_{b_{ij}}\longrightarrow
+ \mathcal M_{x_0},\qquad
+ f\longmapsto \sum_{i<j,\ p\ge1}\frac{f_{ij,p}(z_{ij})}{\omega_{ij}^p},
+\end{equation}
+where $\mathcal M_{x_0}$ denotes the field of real meromorphic germs at $x_0$.
+Only finitely many components are nonzero. Write $\Phi_{\rm rat}$ and
+$\Phi_{\rm pol}$ for the restrictions to $\R(t)$ and $\R[t]$ in each slot.
+
+With $q$ as in \eqref{example}, for positive integers $r,s$ set
+\begin{equation}\label{ab}
+ A_{rs}(t)=\frac{t^{2s}(1-t)^{r-s}}{q(t)^s},
+ \qquad B_{rs}(t)=t^{2s-r}(1-t)^r.
+\end{equation}
+Let $e_{rs}$ have entries $A_{rs}$ at $(1,2,r)$ and
+$-(-1)^{r-s}B_{rs}$ at $(2,3,s)$, with every other entry zero.
+
+\begin{main}[Classification and automatic rationality]\label{A}
+At every $x_0>1$ one has, as real vector spaces,
+\[
+ \ker\Phi=\ker\Phi_{\rm rat}=
+ \bigoplus_{r,s\ge1}\R e_{rs}.
+\]
+The images of the two individual pairs $(1,2)$ and $(2,3)$, each with
+all positive exponents, intersect in $XY\R[X,Y]$, where
+\begin{equation}\label{xy}
+ X=xL(L+1),\qquad Y=\frac{L+1}{L(L^2+3L+1)} .
+\end{equation}
+The functions $X,Y$ are algebraically independent over $\R$.
+\end{main}
+
+\begin{main}[Polynomial independence]\label{B}
+The kernel of $\Phi_{\rm pol}$ is zero. Equivalently, the family
+\[
+ \left\{\frac{z_{ij}^{\,k}}{\omega_{ij}^p}:
+ 1\le i<j,\ p\ge1,\ k\ge0\right\}
+\]
+is linearly independent over $\R$, both as germs and on any such $I$.
+More strongly, fix either root $\xi=(1\pm\sqrt5)/2$ of $q$. The kernel
+is still zero if only the $(1,2,p)$ slots are restricted to rational
+functions regular at $\xi$ and all other slots allow arbitrary
+algebraic meromorphic germs.
+\end{main}
+
+\begin{cor}[Finite truncations]\label{C}
+For $1\le i<j\le N$ and $1\le p\le P$, the algebraic and rational
+kernels have dimension $P^2$ if $N\ge3$ and zero otherwise. The polynomial
+image with degrees at most $m\ge0$ has dimension
+$(m+1)P\binom N2$.
+\end{cor}
+
+For a fixed exponent $p$ the sole relation up to scale is $e_{pp}$ when
+$N\ge3$. In particular, \eqref{example} represents $e_{11}$ and its square gives $e_{22}$. For $P=2$ the mixed relations $e_{12}$ and $e_{21}$
+are independent of $e_{11}$ and $e_{22}$. For instance, $e_{21}$ reads
+\[
+ \frac{z_{12}^2(1-z_{12})}{q(z_{12})\omega_{12}^2}
+ +\frac{(1-z_{23})^2}{\omega_{23}}=0 .
+\]
+The plus sign reflects the opposite parity of the two exponents.
+
+\subsection{Comparison of exponent sets}
+Table~\ref{comparison} summarizes Theorems~\ref{A}, \ref{B} and~\ref{E}.
+Each entry lists the indices $(r,s)$ of a basis of the kernel, with
+$r$ the exponent at $(1,2)$ and $s$ the exponent at $(2,3)$.
+The empty set denotes a zero kernel. For rational exponents we use
+the positive weight $-\omega_{ij}$ as in Section~\ref{rationalpowers}.
+At integer exponents this changes only the signs of individual slots.
+
+\begin{table}[ht]
+\centering\small
+\caption{Basis indices for relations among all positive integer heights.}
+\label{comparison}
+\medskip
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Coefficient class & $p\in\mathbb Z_{>0}$ & $p\in\mathbb Q_{>0}$\\
+\midrule
+Polynomial & $\varnothing$ & $\varnothing$\\
+Rational & $(\mathbb Z_{>0})^2$ & $(\mathbb Z_{>0})^2$\\
+Algebraic meromorphic & $(\mathbb Z_{>0})^2$ & $(\mathbb Q_{>0})^2$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Integer towers and algebraic independence}\label{towers}
+\begin{prop}\label{ind}
+The germs $a_1,a_2,\ldots$ are algebraically independent over $\C$ after
+complexification at any $x_0>1$.
+\end{prop}
+\begin{proof}
+The result is equivalent to the independence of $w_2,w_3,\ldots$ in
+\cite[Proposition~4.1]{Kato}, since $a_n=w_{n+1}^{-1}-w_n^{-1}$. We give
+a proof to specify the role of the germ. For each fixed integer $M\ge1$,
+\[
+ \frac{a_{n+1}}{a_n^M}=\frac{a_n^{1-M}}{LT_n}\longrightarrow0
+ \qquad(x\to\infty).
+\]
+For $n=1$ this is $L^{M-2}e^{-L}$. For $n\ge2$ and $L\ge1$, the towers
+increase with height, so the quotient is at most
+$(LT_{n-1})^{n(M-1)}e^{-LT_{n-1}}/L$.
+In a finite polynomial choose the monomial with lexicographically least
+exponent vector read from the highest index down. Divide by this monomial.
+At the largest index $k$ of disagreement each other monomial contributes
+at least one extra factor $a_k$. If $k>1$, all negative powers at lower
+indices are bounded together by $a_{k-1}^{-M}$ for some fixed $M$ once
+$x$ is large. For $k=1$ use $a_1\to0$. Thus only the chosen coefficient
+survives in the limit. A polynomial identity of germs would extend to all
+$x>1$ by real analyticity and contradict this limit.
+\end{proof}
+
+For a relation of maximum height $N\ge3$ we work over
+$\C(a_1,\ldots,a_{N-1})$. In particular $L=1/a_1$ and $xL=a_1/a_2$.
+The finitely many substituted coefficients lie in a common finite algebraic
+extension inside the complex meromorphic germ field. We may perform field
+operations in an algebraic closure of that extension. No continuation
+of the coefficient germs to infinity is required.
+
+\section{Triangular differentiation}\label{tri}
+Write $\D=xL\,\dd/\dd x$ and define
+\[
+ c_0=0,\qquad c_n=n+\sum_{k=1}^{n-1}\frac{S_k}{a_k},\qquad
+ M_n=\sum_{k=0}^{n-1}c_k a_k,\qquad
+ \beta_n=\frac{M_n}{S_n},\qquad \Delta_n=c_n S_n-M_n .
+\]
+In particular $c_n$ involves only variables of index less than $n$.
+\begin{lemma}\label{diff}
+For $n\ge1$,
+\begin{align}
+ \D\log T_n&=S_n/a_n,& \D a_n&=-c_n a_n,\label{diff1}\\
+ c_n-c_{n-1}&=S_n/a_{n-1},&
+ \Delta_1&=1,\qquad
+ \Delta_n=\Delta_{n-1}+S_n^2/a_{n-1}\quad(n\ge2).\label{diff2}
+\end{align}
+Moreover $\beta_i<\beta_j$ for $i<j$, and
+\begin{equation}\label{wt}
+ w_i\D z_{ij}=\frac{\beta_i-\beta_j}{S_j},
+ \qquad
+ \omega_{ij}^{-1}=-\frac{xL S_j^2}{M_j-\beta_i S_j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first formula holds for $T_1=x$. Differentiating $LT_n$ gives
+$LT_n(1+S_n/a_n)=S_{n+1}/a_{n+1}$, which proves the induction step.
+Logarithmic differentiation of \eqref{def} gives the second formula.
+Subtracting successive $c_n$ gives \eqref{diff2} for $c_n$, including
+$n=1$. Since $M_n=M_{n-1}+c_{n-1}a_{n-1}$, the increment of $\Delta_n$
+is $(c_n-c_{n-1})S_n$.
+
+For positive values of the variables the $c_k$ strictly increase.
+The weighted mean $\beta_n$ is less than $c_n$, so adjoining $c_n$
+with weight $a_n$ strictly increases the mean. Finally $\D S_n=-M_n$.
+Differentiating $1-S_i/S_j$ proves \eqref{wt}.
+\end{proof}
+The inequalities concerning $c_n$ and $\beta_n$ hold for arbitrary
+positive specializations of the independent variables. We will use
+this freedom to test whether rational functions are constant.
+
+\section{Separation by prime divisors}\label{tools}
+We record two algebraic facts. The first allows us to compare pole orders
+of rational weights even when their multipliers are algebraic functions.
+The second distinguishes coefficients that depend on different variables.
+
+\begin{lemma}[Units after adjoining algebraic functions]\label{unit}
+Let $K$ contain $\C$, let $t$ be transcendental over $K$, and let
+$R=K[t]_{(\pi)}$ for an irreducible polynomial $\pi\in K[t]$.
+Suppose each of finitely many nonzero elements $h_\nu$ in a common
+extension of $K(t)$ is algebraic over some subfield of $R$, possibly
+different for each $\nu$. Then a sum
+\[
+ \sum_\nu b_\nu h_\nu,\qquad b_\nu\in K(t)^\times,
+\]
+cannot vanish if the minimum of $\operatorname{ord}_\pi b_\nu$ occurs
+exactly once. In particular, the subfield may be $\C(z)$ whenever
+$z\in R$ has residue transcendental over $\C$.
+\end{lemma}
+\begin{proof}
+A nonzero polynomial in such a $z$ with complex coefficients has
+nonzero residue and is a unit, proving the last assertion. Both $h_\nu$
+and $h_\nu^{-1}$ satisfy monic equations over their subfield. Thus
+$B=R[h_\nu,h_\nu^{-1}:\text{all }\nu]$ is integral over $R$
+\cite[Section~10.36]{Stacks}. The ideal $\pi B$ is proper. Otherwise
+$1/\pi$ would be integral over $R$, and multiplying a monic equation of
+degree $d$ by $\pi^d$ would give $1\in\pi R$. Divide the sum by the
+minimum power of $\pi$ and reduce modulo $\pi B$. Exactly one term
+survives, and that term is a unit in the nonzero quotient.
+\end{proof}
+
+\begin{lemma}[Formal derivatives]\label{formal}
+A derivation on a field of characteristic zero extends uniquely to any
+algebraic extension. If $h$ is algebraic over $\C(t)$ and
+$\partial_t^{d+1}h=0$ for $d\ge0$, where $\partial_t$ is the usual
+formal derivative, then $h\in\C[t]$ and $\deg h\le d$ for $h\ne0$.
+\end{lemma}
+\begin{proof}
+For an algebraic element $h$ with monic minimal polynomial $F$, the
+extension of a derivation $\delta$ must satisfy
+\[
+ \delta h=-\frac{(\delta F)(h)}{F'(h)},
+\]
+where $\delta F$ differentiates only the coefficients. Separability makes
+the denominator nonzero. This prescription respects the relation $F(h)=0$
+and hence defines a derivation on the simple extension. Iteration and
+uniqueness give the general assertion, as in \cite[Appendix~B]{Conrad}.
+In particular, the derivative of an element algebraic over a field of
+constants is zero.
+
+If $\partial_t h=0$, then $(\partial_t F)(h)=0$ with $F$ taken over
+$\C(t)$. Monicity gives $\deg(\partial_t F)<\deg F$ unless the derivative
+is zero, so minimality forces all coefficients to be constant. Thus
+$h\in\C$. For $d>0$, $\partial_t^d h$ is algebraic over $\C(t)$ by the
+displayed formula and is constant, say $c$. Subtract $ct^d/d!$ and
+apply induction.
+\end{proof}
+
+We use formal partial derivatives only after passing to independent
+variables. These derivations need not agree with differentiation along
+the original real curve.
+
+\section{Elimination of higher heights}\label{elim}
+Consider a finite relation $\Phi(f)=0$ with maximum height $N=n+1\ge3$.
+Drop all zero components. Write
+\[
+ K=\C(a_1,\ldots,a_{n-1}),\quad W=S_{n+1}=S_n+a_n,\qquad
+ \tau_i=\frac{\Delta_n}{c_n-\beta_i}\quad(1\le i\le n).
+\]
+Here $W$ is transcendental over $K$. Since
+$M_{n+1}=c_n W-\Delta_n$, equation \eqref{wt} gives
+\begin{equation}\label{pole}
+ \omega_{i,n+1}^{-1}=
+ -\frac{xL W^2}{(c_n-\beta_i)(W-\tau_i)} .
+\end{equation}
+For positive specializations, $0<\tau_1<\cdots<\tau_n=S_n$.
+
+\subsection{Nonadjacent pairs}
+\begin{lemma}\label{res}
+If $i<n$, then $\tau_i/S_k$ is nonconstant for every $1\le k\le n$.
+\end{lemma}
+\begin{proof}
+Set $u=a_{n-1}$, $A=S_{n-1}$ and $D=\Delta_{n-1}$. Hold the variables
+of smaller index fixed and positive. Then
+\[
+ \tau_i=\frac{D+(A+u)^2/u}{c_{n-1}+1+A/u-\beta_i}.
+\]
+For $k<n$ the denominator of $\tau_i/S_k$ tends to a positive constant
+in this representation as $u\to\infty$, while the numerator grows like
+$u$. For $k=n$, the quotient $\tau_i/(A+u)$ is strictly less than one
+for $u>0$ and tends to one as $u\downarrow0$.
+\end{proof}
+
+\begin{prop}\label{nonadj}
+Every component with indices $(i,n+1,p)$ and $i<n$ vanishes.
+\end{prop}
+\begin{proof}
+Fix $i<n$ and localize $K[W]$ at $W-\tau_i$. Each $z_{k,n+1}$ has
+residue $1-S_k/\tau_i$, transcendental over $\C$ by Lemma~\ref{res}
+since $\C$ is algebraically closed. All coordinates of lower height lie
+in $K$. Consequently every nonzero substituted coefficient satisfies
+the subfield condition of Lemma~\ref{unit}.
+
+For $n\ge3$, $xL\in K^\times$. When $n=2$, the only index under
+consideration is $i=1$, and $xL=a_1/(W-S_2)$ is still a unit since
+$\tau_1\ne S_2$. Thus the reciprocal in \eqref{pole} has a simple pole
+for the chosen $i$ and is regular for all other indices. Lower
+reciprocals are regular by \eqref{wt}. The largest exponent present
+for this $i$ gives a unique minimum order, which is impossible by
+Lemma~\ref{unit}.
+\end{proof}
+
+\subsection{A quadratic divisor for the adjacent pair}
+At $W=\tau_n$ the coordinate $z_{n,n+1}$ reduces to zero, so the preceding
+unit argument does not apply. For $n\ge3$ we instead use a divisor
+in the preceding variable $u=a_{n-1}$. Keep $A,D$ as above and put
+$K_0=\C(a_1,\ldots,a_{n-2})$. Then $K=K_0(u)$ and
+\begin{equation}\label{G}
+ G(u)=u\Delta_n=(A+u)^2+Du,\qquad
+ U_n=-\frac{xL S_n^2}{\Delta_n}=-\frac{xL\,u(A+u)^2}{G(u)} .
+\end{equation}
+
+\begin{lemma}\label{quad}
+For $n\ge3$, $G$ is irreducible over $K_0$, and $U_n$ has order $-1$
+at $G$. For every $i<j\le n$, $\omega_{ij}^{-1}$ is regular at $G$
+and $z_{ij}$ has residue transcendental over $\C$.
+\end{lemma}
+\begin{proof}
+The discriminant of $G$ is $D(D+4A)$. To test it for squareness put
+$v=a_{n-2}$, $H=S_{n-2}$, $E=\Delta_{n-2}$, and work over
+$K_1=\C(a_1,\ldots,a_{n-3})$, interpreted as $\C$ if $n=3$.
+Now $A=H+v$ and $D=E+(H+v)^2/v$. Hence
+\[
+ D(D+4A)=\frac{P(v)Q(v)}{v^2},\quad
+ P(v)=(H+v)^2+Ev,\quad Q(v)=P(v)+4v(H+v).
+\]
+The discriminant $E(E+4H)$ of $P$ is nonzero by positivity.
+Furthermore $P(0)=H^2$ and $P(-H)=-EH$ are nonzero, so $P$ and $Q$
+are coprime. Every irreducible factor of $P$ occurs to order one in
+the discriminant of $G$ in $K_1(v)=K_0$. This proves irreducibility.
+The factor $xL$ is $a_1/u$ for $n=3$ and belongs to $K_0^\times$ for
+$n>3$. All factors in the numerator of $U_n$ are therefore units at $G$.
+
+Let $\alpha$ be the residue of $u$. Then $\alpha\notin K_0$ and
+$1-S_i/(A+\alpha)$ cannot belong to $K_0$ for $i<n$, since $S_i\ne0$.
+For $j<n$ the coordinates are nonconstant elements of $K_0$ by
+\eqref{wt}, and reduction fixes $K_0$. Finally for $j=n$ the denominator
+$M_n-\beta_i S_n$ in \eqref{wt} is a nonzero polynomial of degree at
+most one in $u$, since $M_n=M_{n-1}+c_{n-1}u$. For $j<n$ it belongs
+to $K_0^\times$. Neither case supplies a pole at $G$.
+\end{proof}
+
+\subsection{Removing the last height}
+\begin{prop}\label{last}
+If $n\ge3$, all components of height $n+1$ vanish.
+\end{prop}
+\begin{proof}
+By Proposition~\ref{nonadj} only the adjacent pair remains at that height.
+Set $z=1-S_n/W$, so $K(W)=K(z)$. Using $c_n-\beta_n=\Delta_n/S_n$
+in \eqref{pole} yields
+\[
+ \omega_{n,n+1}^{-1}=\frac{U_n}{z(1-z)}.
+\]
+The relation becomes
+\begin{equation}\label{adj}
+ \sum_{p\ge1}U_n^p g_p(z)+C=0,\qquad
+ g_p(z)=\frac{f_{n,n+1,p}(z)}{[z(1-z)]^p},
+\end{equation}
+where $C$ is the sum of the lower terms, algebraic over $K$.
+Apply the formal derivative $\partial_z$ fixing $K$. It kills $C$ and
+$U_n$. Each $\partial_z g_p$ is algebraic over $\C(z)$.
+By Lemma~\ref{quad}, $U_n$ is nonconstant in $K$, hence transcendental
+over $\C$. Since $z$ is transcendental over $K$, $U_n$ is transcendental
+over $\C(z)$ and remains so over any algebraic extension of $\C(z)$.
+Thus $\sum_p U_n^p\partial_z g_p=0$ forces each $\partial_z g_p=0$.
+Lemma~\ref{formal} gives $g_p=\lambda_p\in\C$.
+
+Return to \eqref{adj}, expanding $C$ into its original summands. In the
+local ring $K_0[u]_{(G)}$ every lower coefficient satisfies Lemma~\ref{unit}
+by Lemma~\ref{quad}, and every lower weight reciprocal is regular.
+If any $\lambda_p$ were nonzero, the largest such $p$ would contribute
+the unique lowest order $-p$. This is impossible. Injectivity of
+substitution finishes the proof.
+\end{proof}
+
+Iterating Proposition~\ref{last} eliminates every height above three.
+At each step the remaining terms are algebraic over the smaller tower
+field, so we may restart the argument there. Proposition~\ref{nonadj}
+with $n=2$ then eliminates $(1,3)$. This leaves precisely the two
+candidate pairs in Theorem~\ref{A}.
+
+\section{The first three heights}\label{bottom}
+We now compute the intersection that accounts for every relation.
+The functions $X,Y$ of \eqref{xy} are algebraically independent over
+$\C$. Indeed, $L$ and $x$ generate $\C(a_1,a_2)$ and are algebraically
+independent by Proposition~\ref{ind}. The function $Y$ is nonconstant
+rational in $L$, and $X$ is transcendental over $\C(L)$. Also $L$ is
+algebraic over $\C(Y)$, by $YL(L^2+3L+1)=L+1$.
+
+Direct calculation using $X'=L^2+3L+1$ gives
+\begin{equation}\label{low}
+\begin{aligned}
+ z_{12}&=\frac1{L+1}, &\omega_{12}^{-1}&=-X\frac{L+1}{L},\\
+ z_{23}&=\frac1{1+X}, &\omega_{23}^{-1}&=-Y(1+X)^2 .
+\end{aligned}
+\end{equation}
+Thus each term for $(1,2)$ has the form $X^r F_r$ with $F_r$
+algebraic over $\C(Y)$, and each term for $(2,3)$ has the form
+$Y^s H_s$ with $H_s$ algebraic over $\C(X)$. Within either pair,
+different powers are independent over the indicated algebraic coefficient
+field. In particular no single pair here supports a nonzero relation.
+
+\begin{lemma}[Intersection in independent variables]\label{inter}
+Suppose $X,Y$ are algebraically independent over $\C$ and
+\[
+ \sum_{r=1}^m X^r F_r=\sum_{s=1}^l Y^s H_s
+\]
+in an algebraic extension of $\C(X,Y)$, with $F_r$ algebraic over
+$\C(Y)$ and $H_s$ algebraic over $\C(X)$. Then there are unique
+$d_{rs}\in\C$ such that
+\[
+ F_r=\sum_{s=1}^l d_{rs}Y^s,\qquad H_s=\sum_{r=1}^m d_{rs}X^r.
+\]
+\end{lemma}
+\begin{proof}
+Apply $\partial_X^{m+1}$ fixing $Y$. The left side vanishes, so
+$\sum_s Y^s\partial_X^{m+1}H_s=0$. Since $Y$ is transcendental over
+the field of elements algebraic over $\C(X)$, each derivative is zero.
+By Lemma~\ref{formal}, each $H_s$ is a polynomial in $X$ of degree at
+most $m$ or is zero. The same argument with $\partial_Y^{l+1}$ makes
+each $F_r$ a polynomial in $Y$ of degree at most $l$ or zero.
+Comparison in $\C[X,Y]$ rules out constant terms in these polynomials
+and identifies all the remaining coefficients.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{A}]
+Move the $(2,3)$ terms to the other side of the relation after the
+eliminations of Section~\ref{elim}. By \eqref{low} and
+Lemma~\ref{inter}, the common value is a finite sum
+$\sum_{r,s\ge1}d_{rs}X^rY^s$. The coefficients are real by conjugation
+and uniqueness, since $X,Y$ and the common germ are real.
+
+Conversely, \eqref{ab} and \eqref{low} give
+\begin{equation}\label{monomial}
+ \frac{A_{rs}(z_{12})}{\omega_{12}^{r}}=(-1)^r X^rY^s,
+ \qquad
+ \frac{B_{rs}(z_{23})}{\omega_{23}^{s}}=(-1)^s X^rY^s .
+\end{equation}
+Indeed, $1-z_{12}=L/(L+1)$ and
+$z_{12}^2/[(1-z_{12})q(z_{12})]=Y$, whereas
+$(1-z_{23})/z_{23}=X$. Thus every monomial with both exponents
+positive occurs, and $e_{rs}\in\ker\Phi$.
+
+The map from the kernel to the common value is injective by independence
+within each pair and injectivity of substitution. It sends $e_{rs}$
+to $(-1)^r X^rY^s$. These images form a basis of $XY\R[X,Y]$,
+which proves both the classification and automatic rationality.
+\end{proof}
+
+\section{Polynomial independence and applications}\label{applications}
+\begin{proof}[Proof of Theorem~\ref{B}]
+In a nonzero finite combination $\sum_{r,s}c_{rs}e_{rs}$, fix a row
+$r$ containing a nonzero coefficient and take the largest $s$ with
+$c_{rs}\ne0$. At either root of $q$, the function $A_{rs}$ has a pole
+of order exactly $s$, since both roots are simple and neither is zero
+or one. No other term in the $(1,2,r)$ slot can cancel this pole.
+Thus this slot has poles at both roots. In particular, regularity
+at just one root in the $(1,2)$ slots suffices to exclude a relation.
+The polynomial assertion follows immediately. Here we test a rational function
+identity, so the chosen root need not belong to the range of $z_{12}$.
+Independence on $I$ follows by restricting any putative relation to a germ.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{C}]
+More generally, if the allowed exponents for $(1,2)$ and $(2,3)$
+are finite sets $R$ and $S$, respectively, the common value must
+involve only monomials with $(r,s)\in R\times S$ by
+Lemma~\ref{inter}. Conversely every such index is available by
+\eqref{monomial}. Taking an absent pair to have empty exponent set
+gives dimension $|R||S|$. The polynomial formula counts the independent
+functions of Theorem~\ref{B}.
+\end{proof}
+
+\subsection{The quadratic spaces and their extensions}
+For each pair and exponent define
+\[
+ V_{ij,p}=\omega_{ij}^{-p}\R[z_{ij}],\qquad
+ V_{ij,p}^{(m)}=\operatorname{span}_{\R}
+ \{\omega_{ij}^{-p}z_{ij}^k:0\le k\le m\}.
+\]
+Theorem~\ref{B} says that $\sum_{i<j,p\ge1} V_{ij,p}$ is an internal
+direct sum. In particular the original three-dimensional spaces
+$V_{ij,2}^{(2)}$ form a direct sum of dimension $3\binom N2$ up to
+height $N$. For heights one through three this gives nine independent
+functions. Allowing rational coefficients at exponent two instead
+produces exactly the one-dimensional kernel generated by squaring the two sides of \eqref{example}.
+
+\begin{cor}[Two simultaneous algebraic representations]\label{D}
+Let $v$ be a nowhere-zero smooth real function on $I$. At a fixed $x_0$
+consider the pairs $i<j$ for which
+\begin{equation}\label{v}
+ v^2\omega_{ij}^2=f_{ij}(z_{ij})\quad\text{as germs at }x_0,
+ \qquad f_{ij}\in\Alg_{b_{ij}}.
+\end{equation}
+At most two pairs qualify. Exactly two qualify if and only if, near $x_0$,
+\begin{equation}\label{special}
+ v(x)=C\,\frac{x(1+\log x)^2}{(\log x)^2+3\log x+1},
+ \qquad C\in\R\setminus\{0\}.
+\end{equation}
+They are $(1,2)$ and $(2,3)$. If the coefficients in \eqref{v} are
+required to be polynomials of arbitrary degree, at most one pair qualifies.
+\end{cor}
+\begin{proof}
+Two representations of $v^2$ give a nonzero relation supported at
+exponent two. Theorem~\ref{A} and Corollary~\ref{C} force the indicated
+pairs and a scalar multiple of $e_{22}$. By \eqref{monomial} we have
+$v^2=c X^2Y^2$ with $c>0$. Continuity fixes the sign of $v$ locally,
+and $XY=x(L+1)^2/(L^2+3L+1)$. Conversely \eqref{special} gives the
+two coefficients $C^2 A_{22}$ and $C^2 B_{22}$. The polynomial
+assertion follows from Theorem~\ref{B}.
+\end{proof}
+
+If the same two pairs satisfy \eqref{v} locally at every point of $I$,
+then $v/(XY)$ is locally constant, hence constant on $I$. For
+\eqref{special}, $A_{22}=t^4/q(t)^2$ has poles and
+$B_{22}=t^2(1-t)^2$ has degree four. Neither satisfies the quadratic
+criterion. In fact no pair can then satisfy that criterion, since a
+third algebraic representation is impossible. Thus the two simultaneous
+representations do not yield two exceptional Lie algebras in the sense
+of \cite{Kato}.
+
+\section{Positive rational exponents}\label{rationalpowers}
+For $p\in\mathbb Q_{>0}$ choose the positive real branch and define
+\[
+ \Psi(f)=\sum_{i<j,\ p\in\mathbb Q_{>0}}
+ f_{ij,p}(z_{ij})\,(-\omega_{ij})^{-p}.
+\]
+The coefficient fields and finite support convention are as in
+\eqref{map}. On integer slots, $\Psi$ differs from $\Phi$ by the
+diagonal change $f_{ij,p}\mapsto(-1)^p f_{ij,p}$.
+For $r,s\in\mathbb Q_{>0}$ use \eqref{ab} with positive real powers on
+$0<t<1$. Since $q(t)>0$ there, both functions are analytic and algebraic.
+Write $\varepsilon_{rs}$ for the vector with entries $A_{rs}$ at
+$(1,2,r)$ and $-B_{rs}$ at $(2,3,s)$ and zero elsewhere.
+
+\begin{main}[Rational exponents]\label{E}
+With $\Psi_{\rm rat}$ denoting the restriction to rational coefficient
+functions, one has
+\begin{equation}\label{rationalbasis}
+ \ker\Psi=\bigoplus_{r,s\in\mathbb Q_{>0}}\R\varepsilon_{rs},
+ \qquad
+ \ker\Psi_{\rm rat}=\bigoplus_{r,s\in\mathbb Z_{>0}}\R\varepsilon_{rs}.
+\end{equation}
+The common values of the first two adjacent pairs for algebraic
+coefficients have basis $X^rY^s$ for $r,s\in\mathbb Q_{>0}$.
+Polynomial coefficients still give a trivial kernel.
+\end{main}
+
+For example, $\varepsilon_{1/2,1/2}$ has coefficients
+$t/\sqrt{q(t)}$ and $-\sqrt{t(1-t)}$. Its common value is
+$\sqrt{XY}$. Thus automatic rationality in Theorem~\ref{A} depends
+on the integer exponent hypothesis.
+
+\begin{lemma}[Comparison of fractional orders]\label{fraction}
+In Lemma~\ref{unit}, replace the rational multipliers $b_\nu$ by
+nonzero elements $b_\nu$ with $b_\nu^d\in K(t)$ for a common positive
+integer $d$. The same conclusion holds with orders
+$d^{-1}\operatorname{ord}_\pi(b_\nu^d)$.
+\end{lemma}
+\begin{proof}
+In an algebraic closure choose $\rho^d=\pi$ and put
+$m_\nu=\operatorname{ord}_\pi(b_\nu^d)$. The $d$th power of
+$b_\nu\rho^{-m_\nu}$ is a unit of $R$. Thus this element and its inverse
+are integral over $R$. Adjoin them and $\rho$ to the integral algebra
+in the proof of Lemma~\ref{unit}. The resulting algebra is still integral
+over $R$, and $\rho$ cannot be a unit since $\pi$ cannot be one.
+Divide by $\rho^{\min m_\nu}$ and reduce modulo $\rho$. A unique
+minimum again leaves a unit in a nonzero quotient.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{E}]
+Choose a common denominator $d$ for the exponents in the given relation.
+All roots of positive functions below are the germs selected by positivity.
+Thus for positive germs $a,b$ we have $(ab)^{1/d}=a^{1/d}b^{1/d}$.
+All weight multipliers have $d$th powers in the tower field. We compare
+their orders by Lemma~\ref{fraction}, keeping the substituted coefficients
+as the separate factors $h_\nu$ of Lemma~\ref{unit}.
+
+\smallskip\noindent\term{Elimination.}
+At $W=\tau_i$ for $i<n$, the multiplier $(-\omega_{i,n+1})^{-p}$
+has order $-p$ in Lemma~\ref{fraction}. The other pairs have
+nonnegative orders, and their coordinate residues are unchanged.
+Proposition~\ref{nonadj} therefore applies, including when $n=2$.
+
+For $n\ge3$ put $V=-U_n>0$, using \eqref{G}. The adjacent equation is
+\[
+ \sum_p (V^{1/d})^{dp} g_p(z)+C=0,\qquad
+ g_p(z)=f_{n,n+1,p}(z)[z(1-z)]^{-p}.
+\]
+Each $g_p$ is algebraic over $\C(z)$, and both $C$ and $V^{1/d}$ are
+algebraic over $K$. Thus $\partial_z$ kills the latter two elements.
+By Lemma~\ref{quad}, $V$ has a pole at $G$ and is transcendental
+over $\C$. Since $z$ is transcendental over $K$ and $V\in K$, $V$ and
+$z$ are algebraically independent. Hence $V^{1/d}$ is transcendental
+over the field generated over $\C(z)$ by the $\partial_z g_p$, which
+are algebraic over $\C(z)$ by Lemma~\ref{formal}. Differentiating the
+adjacent equation now gives a polynomial in $V^{1/d}$ with distinct
+degrees $dp$. Each $\partial_z g_p$ vanishes, so each $g_p$ is constant.
+
+Expand $C$ into its original terms before applying Lemma~\ref{fraction}
+at $G$. By Lemma~\ref{quad} their multipliers have nonnegative orders
+and their coordinate residues are transcendental over $\C$. In contrast,
+$V^p$ has order $-p$. A largest exponent with nonzero constant $g_p$
+would give a unique minimum, which eliminates the adjacent pair.
+Descent leaves only $(1,2)$ and $(2,3)$.
+
+\smallskip\noindent\term{Intersection.}
+The variables $X_0=X^{1/d}$ and $Y_0=Y^{1/d}$ are algebraically
+independent since their $d$th powers are. By \eqref{low} the two sides
+are sums of $X_0^{dr}$ times elements algebraic over $\C(Y_0)$ and
+$Y_0^{ds}$ times elements algebraic over $\C(X_0)$, respectively.
+Lemma~\ref{inter} applies with zero coefficients at missing powers.
+The monomials in the common value are exactly the allowed products,
+since direct substitution gives
+\[
+ A_{rs}(z_{12})(-\omega_{12})^{-r}
+ = X^rY^s
+ = B_{rs}(z_{23})(-\omega_{23})^{-s}.
+\]
+Independence within each pair and reality follow as in Theorem~\ref{A}.
+Every finite subfamily admits a common denominator, proving the first
+equality in \eqref{rationalbasis} and the assertion about common values.
+
+\smallskip\noindent\term{Rational coefficients.}
+Suppose all coefficients are rational functions. For a nonzero row
+of the expansion just obtained, write its $(1,2,r)$ entry as
+\[
+ F(t)=\sum_s c_s\,t^{2s}(1-t)^{r-s}q(t)^{-s}.
+\]
+Let $s_*$ be the largest index with $c_{s_*}\ne0$. Work in a common
+extension of $\C(t)$ containing these germs. Since $dr,ds$ are integers,
+\[
+ A_{rs}^d=t^{2ds}(1-t)^{dr-ds}q(t)^{-ds}\in\C(t).
+\]
+For either simple root $\xi$ of $q$, the orders of $A_{rs}$ in the
+sense of Lemma~\ref{fraction} at $t-\xi$ and $t-1$ are respectively
+$-s$ and $r-s$. Indeed, $\xi\notin\{0,1\}$ and $q(1)=1$.
+At both divisors the minimum among the summands occurs only at $s_*$.
+
+Apply Lemma~\ref{fraction} to $\sum_s c_s A_{rs}-F=0$, using the
+nonzero constants as the $h_\nu$. The first minimum already excludes
+$F=0$. At each divisor the order of $F$ must equal the minimum among
+the summands, since a strictly smaller or larger order would leave a
+unique minimum in the full relation. Thus
+\[
+ \operatorname{ord}_{t-\xi}F=-s_*,\qquad
+ \operatorname{ord}_{t-1}F=r-s_* .
+\]
+Both orders are integers because $F$ is rational. It follows that $s_*$
+and $r$ are integers. Subtract the rational term $c_{s_*}A_{r s_*}$
+and repeat on the shorter sum. Every nonzero entry in the expansion
+therefore has integer indices. Conversely all integer indices give
+rational entries. The polynomial claim follows from Theorem~\ref{B}
+by the diagonal change of signs.
+\end{proof}
+
+\section{Beyond algebraic coefficients}\label{log}
+The classification changes even at exponent one if we allow a single
+logarithm of a rational function in each coordinate. Put
+\[
+ \ell_1(t)=\frac{1-t}{t}+\log\frac{1-t}{t^2},
+ \qquad
+ \ell_2(t)=\log\frac{1-t}{t}\qquad(0<t<1).
+\]
+From \eqref{low} we get
+\[
+ \ell_1(z_{12})=L+\log(L(L+1))=\log X=\ell_2(z_{23}).
+\]
+Thus for every integer $k\ge0$,
+\begin{equation}\label{logs}
+ \frac{A_{11}(z_{12})\,\ell_1(z_{12})^k}{\omega_{12}}
+ =\frac{B_{11}(z_{23})\,\ell_2(z_{23})^k}{\omega_{23}}
+ =-XY(\log X)^k.
+\end{equation}
+Already $k=1$ produces a relation outside Theorem~\ref{A}.
+Indeed, continuing $\ell_2$ around zero adds $-2\pi\mathrm i$ on
+each turn, giving infinitely many branches, whereas a nonzero
+polynomial equation in the function has only finitely many values at
+a generic base point. The same argument applies to any nonconstant
+polynomial in $\ell_2$. Hence the relations for $k\ge1$ are linearly
+independent even modulo the algebraic kernel, by inspecting their
+$(2,3,1)$ entries. With the two indicated logarithms adjoined in their
+respective slots, the kernel is already infinite-dimensional at fixed
+exponent one.
+
+\begin{prop}[The two logarithmic fields at exponent one]\label{logfield}
+Restrict to $(1,2)$ and $(2,3)$ at exponent one with coefficient
+fields $\R(t,\ell_1(t))$ and $\R(t,\ell_2(t))$, respectively.
+Their common values are precisely $XY\R(\log X)$.
+\end{prop}
+\begin{proof}
+Set $Z=\log X$ and denote the two images by $I_1,I_2$. By
+\eqref{example}, division by $-XY$ replaces a coefficient in the first
+slot by its quotient by $A_{11}$ and one in the second by its quotient
+by $B_{11}$, before substitution. These are bijections of the respective
+coefficient fields. Since $L=(1-z_{12})/z_{12}$ and $X=(1-z_{23})/z_{23}$,
+the two substitutions therefore give
+\[
+ (-XY)^{-1}I_1=\R(L,Z),\qquad (-XY)^{-1}I_2=\R(X,Z).
+\]
+
+We first justify treating $L,X,Z$ as independent variables.
+By Section~\ref{bottom}, $L,X$ are algebraically independent over $\C$.
+In the complex local coordinate $L$ near $L_0=\log x_0>0$,
+$X=e^L L(L+1)$ has simple zeros at $0,-1$. Take a loop based at $L_0$
+in $\C\setminus\{0,-1\}$ with winding numbers one about $0$ and zero
+about $-1$. Along the loop $X$ never vanishes, and
+\[
+ \frac{\mathrm d X}{X}
+ =\left(1+\frac1L+\frac1{L+1}\right)\mathrm dL .
+\]
+Thus each traversal fixes $L,X$ and adds $2\pi\mathrm i$ to the germ
+$Z$. If a nonzero polynomial over $\C(L,X)$ annihilated $Z$, we could
+clear denominators to obtain a nonzero polynomial over $\C[L,X]$.
+Continuation of that identity would give the same polynomial infinitely
+many distinct roots $Z+2k\pi\mathrm i$ in the field of meromorphic germs
+at $L_0$. This proves algebraic independence.
+
+Now use the formal derivative $\partial_L$ fixing $X,Z$. It kills
+$\R(X,Z)$ and has kernel $\R(Z)$ on $\R(Z)(L)$. Indeed, for a nonzero
+reduced fraction $P/Q$ in $L$ over $\R(Z)$, vanishing derivative gives
+$P'Q=PQ'$. Coprimality implies $P\mid P'$ and $Q\mid Q'$, forcing
+both polynomials to be constant in $L$ in characteristic zero.
+Since both fields contain $\R(Z)$, their intersection is precisely
+$\R(Z)$. Multiplying by $-XY$ yields the claimed space.
+\end{proof}
+
+At exponent one, the common values for these two pairs thus expand
+from the line $XY\R$ of Theorem~\ref{A} to $XY\R(\log X)$.
+The choice of logarithms matters here. The proposition leaves open the
+classification for larger fields generated by logarithms of arbitrary
+rational functions. For unrestricted analytic coefficients, every
+analytic germ $h(x)$ has a representation at every pair and exponent:
+take $f=(h\,\omega_{ij}^p)\circ z_{ij}^{-1}$ locally.
+
+For context, Fazoli and Pereira \cite{Fazoli} study Liouvillian
+extensions for germs of abelian relations of codimension-one webs on
+complex projective manifolds. Our equation concerns weighted functions
+along a one-dimensional tower curve. The example \eqref{logs} uses
+only the explicit coordinate identities and does not require a web
+structure on that curve.
+
+\section*{AI use disclosure}
+The author selected the research questions and directed the investigation.
+OpenAI's ChatGPT proposed and formulated the main results, developed most
+of the proofs and drafted most of the text. It also assisted with literature
+searches, calculations, proof checks, revision and typesetting. Anthropic's Claude reviewed the first draft,
+identified the exponent-one presentation issue, and suggested the
+rational-exponent extension, the logarithmic example, the strengthened
+regularity criterion and related references. Claude also reviewed the
+third draft, including the proofs of Theorem~\ref{E} and
+Proposition~\ref{logfield}, and suggested editorial revisions.
+Claude reviewed the fourth draft for clarity and typesetting.
+The author read the manuscript and checked its presentation. At the
+time of submission, no part of the mathematical contribution is claimed
+to have been both checked and understood by a human. The AI reviews
+and computational checks do not establish correctness. No formal
+verification is claimed. The author takes responsibility for submitting
+this work and for the accuracy of this disclosure.
+
+\noindent{\small\href{https://github.com/etsuokato/kneser-tetration/tree/v1.1.0}{Source and citation files (GitHub release v1.1.0)}
+\quad\textperiodcentered\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{\textcopyright\ 2026 Etsuo Kato, CC BY 4.0}}
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{3pt}
+\setlength{\parsep}{0pt}
+\bibitem{Carroll}
+F. W. Carroll,
+\href{https://doi.org/10.2307/2311361}{A polynomial in each variable separately is a polynomial},
+\emph{Amer. Math. Monthly} \textbf{68} (1961), 42.
+
+\bibitem{Conrad}
+K. Conrad, \href{https://kconrad.math.uconn.edu/blurbs/galoistheory/separable2.pdf}{\emph{Separability II}},
+expository notes, Appendix~B.
+
+\bibitem{Fazoli}
+G. Fazoli and J. V. Pereira, Abelian relations are Liouvillian,
+\href{https://arxiv.org/abs/2609.21007}{\mbox{arXiv:2609.21007}} (2026).
+
+\bibitem{Kato}
+E. Kato, \href{https://github.com/etsuokato/kneser-tetration/blob/v1.0.0/pairs.pdf}{Lie algebras generated by tetration at integer heights:
+exceptional pairs and the Kneser case}, preprint, version 1.0.0 (2026).
+\href{https://hexagonmath.org/2612.06796v1}{Hexagon 2612.06796v1}.
+\href{https://projectdiderot.com/papers/76904bd4-fc80-40ff-bc5b-09a80206fb0a}{Diderot record}.
+
+\bibitem{Kiss}
+G. Kiss and M. Laczkovich, Separately polynomial functions,
+\href{https://doi.org/10.1007/s00605-021-01614-9}{\emph{Monatsh. Math.} \textbf{197} (2022), 125--135}.
+
+
+
+\bibitem{Pirio}
+L. Pirio, Abelian functional equations, planar web geometry and polylogarithms,
+\href{https://arxiv.org/abs/math/0212146}{\mbox{arXiv:math/0212146}} (2002).
+
+\bibitem{Pow}
+A. I.-J. Pow,
+\href{https://www.parabola.unsw.edu.au/sites/default/files/2024-12/vol60_no3_1.pdf}{A closed-form derivative of the tetration function},
+\emph{Parabola} \textbf{60} (2024), no.~3, 1--5.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/00GH}{Finite and integral ring extensions, Tag 00GH}.
+\end{thebibliography}
+\end{document}

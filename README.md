@@ -51,9 +51,13 @@ The fourth paper received its Hexagon identifier after the release. The [bibliog
 
 ## AI use disclosure
 
+All four Hexagon v1 records carry the labels **Primarily AI-generated text** and **Human understanding: no parts**. At the time of submission to Hexagon, the author reported that no part of the mathematical contribution in any of these papers had been both checked and understood by a human.
+
 ### First three papers
 
-Etsuo Kato proposed the initial questions, ideas and motivations, guided the research, reviewed the final manuscripts and takes full responsibility for their contents.
+Etsuo Kato proposed the initial questions, ideas and motivations, guided the research and takes full responsibility for the contents of the papers.
+
+**Clarification of earlier wording.** Earlier references to the author’s review of the final manuscripts in the PDFs, Diderot disclosures and original v1.0.0 release notes do not claim human verification of the mathematical arguments or proofs. The original PDFs remain unchanged.
 
 **OpenAI ChatGPT (GPT-6.3 Astra)** proposed and formulated the main theorems, developed most of the mathematical arguments and proofs, and drafted and revised most of the text. It also assisted with literature searches, LaTeX typesetting, illustrations and supporting scripts, including the Python code for Figure 2 of the Abel paper.
 
@@ -71,9 +75,7 @@ The version numbers in this table refer to the disclosures. All three manuscript
 
 ### Linear relations associated with integer tetration
 
-The [Hexagon record](https://hexagonmath.org/2612.07299v1) lists **Primarily AI-generated text** and **Human understanding: no parts**.
-
-Etsuo Kato selected the research questions and directed the investigation. The author read the manuscript and checked its presentation. At the time of submission, no part of the mathematical contribution is claimed to have been both checked and understood by a human. The author takes responsibility for the submission and the accuracy of this disclosure.
+Etsuo Kato selected the research questions and directed the investigation. The author read the manuscript and checked its presentation. The author takes responsibility for the submission and the accuracy of this disclosure. See the [Hexagon record](https://hexagonmath.org/2612.07299v1).
 
 **OpenAI ChatGPT (GPT-6.3 Astra)** proposed and formulated the main results, developed most of the proofs and drafted most of the text. It also assisted with literature searches, calculations, proof checks, revisions and typesetting.
 

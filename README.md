@@ -4,6 +4,12 @@
 
 [Hexagon](https://hexagonmath.org/) is the primary citation source for all four preprints. GitHub hosts the PDFs, TeX sources and versioned releases. The first three papers also have Diderot records linked in the [AI use disclosure](#ai-use-disclosure).
 
+## Contact
+
+[etsuokato.r@gmail.com](mailto:etsuokato.r@gmail.com) · ORCID [0009-0009-4172-0817](https://orcid.org/0009-0009-4172-0817)
+
+I welcome corrections, counterexamples, references to related work, and inquiries about proof verification or collaboration.
+
 ## Papers
 
 The first three papers share a normalization of the Abel function. The fourth develops the integer-height problem from the Lie algebra paper and can be read independently of the analytic construction of Kneser tetration. Each title links to a PDF. The adjacent TeX file includes its bibliography.

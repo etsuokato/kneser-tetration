@@ -1,8 +1,8 @@
 # Kneser tetration and its applications
 
-**Etsuo Kato**  ·  Eleven preprints  ·  Updated 29 December 2026  ·  GitHub release [v1.1.0](https://github.com/etsuokato/kneser-tetration/releases/tag/v1.1.0) (first four papers)
+**Etsuo Kato**  ·  Twelve preprints  ·  Updated 29 December 2026  ·  GitHub release [v1.1.0](https://github.com/etsuokato/kneser-tetration/releases/tag/v1.1.0) (first four papers)
 
-[Hexagon](https://hexagonmath.org/) is the primary citation source for all eleven preprints. GitHub hosts the PDFs and TeX sources for the first four papers. The other seven papers and their sources are available on Hexagon. The first three papers also have Diderot records linked in the [AI use disclosure](#ai-use-disclosure).
+[Hexagon](https://hexagonmath.org/) is the primary citation source for all twelve preprints. GitHub hosts the PDFs and TeX sources for the first four papers. The other eight papers and their sources are available on Hexagon. The first three papers also have Diderot records linked in the [AI use disclosure](#ai-use-disclosure).
 
 ## Contact
 
@@ -34,14 +34,17 @@ The first three papers share a normalization of the Abel function. The fourth de
 | [Deletion robustness on equally spaced moment curves: The cost of prescribing the empirical mean](https://hexagonmath.org/pdf/2612.10361v1) | [2612.10361v1](https://hexagonmath.org/2612.10361v1) | Theorem 1.1 shows that for degree $m$ and $r$ deletions, an equally spaced grid needs $\Theta(mr)$ sites for an optimal target and $\Theta(m^2r)$ for the original empirical mean. |
 | [Exact period recovery from moving windows under polynomial amplitude distortions](https://hexagonmath.org/pdf/2612.10393v1) | [2612.10393v1](https://hexagonmath.org/2612.10393v1) | For signals whose zero sets have empty interior, two incommensurable sampling steps with $m+2$ samples each recover the period group from observations at all phases. |
 | [Scales of exponential Abel transitions: Uniform recovery of the unit and criteria for multiplication](https://hexagonmath.org/pdf/2612.10405v1) | [2612.10405v1](https://hexagonmath.org/2612.10405v1) | For exponential Abel coordinates with positive derivatives, $C^2$ regularity and unequal exponential parameters, a single parameter-free formula recovers the number one from order, addition and the transition map. |
+| [The cost of short windows in frequency recovery with a polynomial trend](https://hexagonmath.org/pdf/2612.10553v1) | [2612.10553v1](https://hexagonmath.org/2612.10553v1) | For a sinusoid with a polynomial trend of degree at most $m$, the shortest window that identifies the frequency for every phase has $m+5$ consecutive samples. Theorem 4 gives the limiting minimax frequency error under vanishing bounded noise. |
 
-For these six papers, select **Download source** or **Browse source files** on the corresponding Hexagon record.
+For these seven papers, select **Download source** or **Browse source files** on the corresponding Hexagon record.
 
 ## How the papers are related
 
 The first moment paper locates the deepest point of a distribution on the moment curve. The second asks how many freely chosen sites suffice to reproduce prescribed moments after deletions. The third restricts the sites to an equally spaced grid. It uses the first paper’s depth result to describe the large-grid limit at fixed degree and compares its sample counts with the second paper’s bounds for freely chosen sites. The iteration paper returns to the question in *Change of base in tetration defines the integers* and examines what two maps can define together.
 
 The period recovery paper extends Theorem 4.3 of the iteration pairs paper to polynomial amplitude distortions. Proposition 3.4 uses the one-deletion bound from [Lemma 2.1 of the grid paper](https://hexagonmath.org/pdf/2612.10361v1) to construct a rational normalization for windows of $m+3$ entries with at most one zero.
+
+The frequency recovery paper studies a single noisy window with unknown phase. The period recovery paper uses observations at all phases. For a sinusoid with an additive polynomial trend of degree at most $m$ and frequency in $[\beta,\pi-\beta]$, Theorem 2 of the frequency recovery paper locates the critical ratio of window length to $m+1$ at $1/\sin(\beta/2)$.
 
 The Abel paper proves its results independently. The Lie algebra and Bayesian papers use that construction. The links between the applications explain the common derivative after the relevant proofs.
 
@@ -63,7 +66,7 @@ The fifth paper compares the height coordinates of the first paper. For distinct
 
 ## How to cite
 
-Cite the individual preprint that contains the result you use. The Hexagon identifiers below include the version suffix `v1`. All eleven papers are unrefereed preprints.
+Cite the individual preprint that contains the result you use. The Hexagon identifiers below include the version suffix `v1`. All twelve papers are unrefereed preprints.
 
 - Etsuo Kato (2026). [Abel functions for exponential maps: Kneser's construction, sharp growth and analytic dependence](https://github.com/etsuokato/kneser-tetration/blob/v1.0.0/abel.pdf). Hexagon preprint [hexagon:2612.06091v1](https://hexagonmath.org/2612.06091v1).
 - Etsuo Kato (2026). [Lie algebras generated by tetration at integer heights: exceptional pairs and the Kneser case](https://github.com/etsuokato/kneser-tetration/blob/v1.0.0/pairs.pdf). Hexagon preprint [hexagon:2612.06796v1](https://hexagonmath.org/2612.06796v1).
@@ -76,8 +79,9 @@ Cite the individual preprint that contains the result you use. The Hexagon ident
 - Etsuo Kato (2026). [Deletion robustness on equally spaced moment curves: The cost of prescribing the empirical mean](https://hexagonmath.org/pdf/2612.10361v1). Hexagon preprint [hexagon:2612.10361v1](https://hexagonmath.org/2612.10361v1).
 - Etsuo Kato (2026). [Exact period recovery from moving windows under polynomial amplitude distortions](https://hexagonmath.org/pdf/2612.10393v1). Hexagon preprint [hexagon:2612.10393v1](https://hexagonmath.org/2612.10393v1).
 - Etsuo Kato (2026). [Scales of exponential Abel transitions: Uniform recovery of the unit and criteria for multiplication](https://hexagonmath.org/pdf/2612.10405v1). Hexagon preprint [hexagon:2612.10405v1](https://hexagonmath.org/2612.10405v1).
+- Etsuo Kato (2026). [The cost of short windows in frequency recovery with a polynomial trend](https://hexagonmath.org/pdf/2612.10553v1). Hexagon preprint [hexagon:2612.10553v1](https://hexagonmath.org/2612.10553v1).
 
-[Download the current BibTeX entries](references.bib) for all eleven papers. Hexagon v1 corresponds to manuscript version 1.0.0 for the first four papers and **1.5.2** for the fifth. The Abel, Lie algebra and linear relations papers use pdfLaTeX on Hexagon and XeLaTeX on GitHub. Page breaks may differ, so cite theorem or equation numbers when possible.
+[Download the current BibTeX entries](references.bib) for all twelve papers. Hexagon v1 corresponds to manuscript version 1.0.0 for the first four papers and **1.5.2** for the fifth. The Abel, Lie algebra and linear relations papers use pdfLaTeX on Hexagon and XeLaTeX on GitHub. Page breaks may differ, so cite theorem or equation numbers when possible.
 
 ### GitHub releases
 
@@ -88,7 +92,7 @@ The fourth paper received its Hexagon identifier after the release. The [bibliog
 
 ## AI use disclosure
 
-All eleven Hexagon v1 records carry the labels **Primarily AI-generated text** and **Human understanding: no parts**. At the time of submission to Hexagon, the author reported that no part of the mathematical contribution in any of these papers had been both checked and understood by a human.
+All twelve Hexagon v1 records carry the labels **Primarily AI-generated text** and **Human understanding: no parts**. At the time of submission to Hexagon, the author reported that no part of the mathematical contribution in any of these papers had been both checked and understood by a human.
 
 ### First three papers
 
@@ -128,9 +132,9 @@ Etsuo Kato chose the research direction, guided the investigation through prompt
 
 **OpenAI ChatGPT (GPT-6.3 Astra)** reviewed drafts, corrected proofs and repeated numerical calculations. ChatGPT and Claude independently identified how the theorem of Chernikov, Kaplan and Padgett applies to a single tetration. ChatGPT proposed a bounded-orbit argument that Claude refined using a complex fixed point. For versions 1.5.0–1.5.2, ChatGPT reconstructed and checked the TeX source and revised the discussion of prior work with input from Claude and Gemini.
 
-### AI use in the six papers of 28 December 2026
+### AI use in the seven papers of 28 December 2026
 
-All six Hexagon records list OpenAI ChatGPT, Anthropic Claude Opus 5.6 and Google Gemini 3.1 Pro. The individual records give further details.
+All seven Hexagon records list OpenAI ChatGPT, Anthropic Claude Opus 5.6 and Google Gemini 3.1 Pro. The individual records give further details.
 
 - [2612.10138v1](https://hexagonmath.org/2612.10138v1) — The record specifies GPT-6.3 Astra and lists python-flint 0.9.0 (FLINT and Arb).
 - [2612.10199v1](https://hexagonmath.org/2612.10199v1) — The record also lists Google Gemini 4 Neon.
@@ -138,6 +142,7 @@ All six Hexagon records list OpenAI ChatGPT, Anthropic Claude Opus 5.6 and Googl
 - [2612.10361v1](https://hexagonmath.org/2612.10361v1) — ChatGPT developed the proofs and wrote the manuscript and verification code. Claude Opus 5.6 and Gemini 3.1 Pro reviewed earlier drafts. The [verification script and log](https://hexagonmath.org/src/2612.10361v1/files) document exact arithmetic checks with Python 3.12.16. The analytic proofs are independent of these checks.
 - [2612.10393v1](https://hexagonmath.org/2612.10393v1) — ChatGPT developed the proofs and drafted and revised the manuscript. Claude Opus 5.6 and Gemini 3.1 Pro reviewed versions 0.1–0.4. Claude suggested refinements to the orbit maximum, two-step recovery, invariants on all supports, one-deletion weights, sharpness and equality examples. Gemini informed the envelope assumptions, literature review and notation. Python was used for supplementary checks of the weights in Proposition 3.4. No formal verification is claimed.
 - [2612.10405v1](https://hexagonmath.org/2612.10405v1) — ChatGPT developed the mathematical arguments and drafted and revised the paper. Claude Opus 5.6, Gemini 3.1 Pro and Google Gemini 3 Flash reviewed drafts. Claude also suggested several arguments and applications of prior results. The [AI assistance section](https://hexagonmath.org/pdf/2612.10405v1#page=11) details these contributions.
+- [2612.10553v1](https://hexagonmath.org/2612.10553v1) — OpenAI ChatGPT (GPT-6) developed the mathematical arguments and drafted the manuscript. Claude Opus 5.6 and Gemini 3.1 Pro reviewed versions 0.1–0.5. Claude also suggested the limiting risk formula, extensions and references. Python was used for numerical checks. The [AI assistance section](https://hexagonmath.org/pdf/2612.10553v1#page=13) describes the development of the proofs.
 
 ## Build the PDFs
 

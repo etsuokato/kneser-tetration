@@ -106,9 +106,9 @@ All fifteen Hexagon v1 records carry the labels **Primarily AI-generated text** 
 
 ### First three papers
 
-Etsuo Kato proposed the initial questions, ideas and motivations, guided the research and takes full responsibility for the contents of the papers.
+Etsuo Kato takes full responsibility for the contents of the papers.
 
-**Clarification of earlier wording.** Earlier references to the author’s review of the final manuscripts in the PDFs, Diderot disclosures and original v1.0.0 release notes do not claim human verification of the mathematical arguments or proofs. The original PDFs remain unchanged.
+**Clarification of earlier wording.** The original PDFs, Diderot disclosures and v1.0.0 release notes do not establish human verification of the mathematical arguments or proofs. The original PDFs remain unchanged.
 
 **OpenAI ChatGPT (GPT-6.3 Astra)** proposed and formulated the main theorems, developed most of the mathematical arguments and proofs, and drafted and revised most of the text. It also assisted with literature searches, LaTeX typesetting, illustrations and supporting scripts, including the Python code for Figure 2 of the Abel paper.
 
@@ -126,7 +126,7 @@ The version numbers in this table refer to the disclosures. All three manuscript
 
 ### Linear relations associated with integer tetration
 
-Etsuo Kato selected the research questions and directed the investigation. The author read the manuscript and checked its presentation. The author takes responsibility for the submission and the accuracy of this disclosure. See the [Hexagon record](https://hexagonmath.org/2612.07299v1).
+Etsuo Kato takes responsibility for the submission and the accuracy of this disclosure. See the [Hexagon record](https://hexagonmath.org/2612.07299v1).
 
 **OpenAI ChatGPT (GPT-6.3 Astra)** proposed and formulated the main results, developed most of the proofs and drafted most of the text. It also assisted with literature searches, calculations, proof checks, revisions and typesetting.
 
@@ -134,7 +134,7 @@ Etsuo Kato selected the research questions and directed the investigation. The a
 
 ### Change of base in tetration defines the integers
 
-Etsuo Kato chose the research direction, guided the investigation through prompts and takes responsibility for the submission and disclosure. See the [Hexagon record](https://hexagonmath.org/2612.08229v1) and the AI use disclosure on page 18 of the [manuscript](https://hexagonmath.org/pdf/2612.08229v1).
+Etsuo Kato takes responsibility for the submission and disclosure. See the [Hexagon record](https://hexagonmath.org/2612.08229v1) and the AI use disclosure on page 18 of the [manuscript](https://hexagonmath.org/pdf/2612.08229v1).
 
 **Google Gemini Helium** suggested asking whether the tetration structure defines the integers and has a decidable theory. **Gemini Helium and Gemini Neon** reviewed early drafts. Gemini Neon identified an error in an earlier proof about Walker’s function.
 

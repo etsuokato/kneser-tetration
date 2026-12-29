@@ -1,8 +1,8 @@
 # Kneser tetration and its applications
 
-**Etsuo Kato**  ·  Fourteen preprints  ·  Updated 29 December 2026  ·  GitHub release [v1.1.0](https://github.com/etsuokato/kneser-tetration/releases/tag/v1.1.0) (first four papers)
+**Etsuo Kato**  ·  Fifteen preprints  ·  Updated 29 December 2026  ·  GitHub release [v1.1.0](https://github.com/etsuokato/kneser-tetration/releases/tag/v1.1.0) (first four papers)
 
-[Hexagon](https://hexagonmath.org/) is the primary citation source for all fourteen preprints. GitHub hosts the PDFs and TeX sources for the first four papers. The other ten papers and their sources are available on Hexagon. The first three papers also have Diderot records linked in the [AI use disclosure](#ai-use-disclosure).
+[Hexagon](https://hexagonmath.org/) is the primary citation source for all fifteen preprints. GitHub hosts the PDFs and TeX sources for the first four papers. The other eleven papers and their sources are available on Hexagon. The first three papers also have Diderot records linked in the [AI use disclosure](#ai-use-disclosure).
 
 ## Contact
 
@@ -37,8 +37,9 @@ The first three papers share a normalization of the Abel function. The fourth de
 | [The cost of short windows in frequency recovery with a polynomial trend](https://hexagonmath.org/pdf/2612.10553v1) | [2612.10553v1](https://hexagonmath.org/2612.10553v1) | For a sinusoid with a polynomial trend of degree at most $m$, the shortest window that identifies the frequency for every phase has $m+5$ consecutive samples. Theorem 4 gives the limiting minimax frequency error under vanishing bounded noise. |
 | [Beyond the halving scale of exponential Abel transitions](https://hexagonmath.org/pdf/2612.10576v1) | [2612.10576v1](https://hexagonmath.org/2612.10576v1) | When the limiting drift is nonconstant, the structure defines ordinary multiplication if and only if it defines a function $F$ with $F(t)\to\infty$ and $F(t+1)-F(t)\to 0$ as $t\to\infty$. |
 | [Characterizing relative entropy by one fixed three-point moment constraint](https://hexagonmath.org/pdf/2612.10586v1) | [2612.10586v1](https://hexagonmath.org/2612.10586v1) | Fix three sites and one interior mean. If the relative-entropy projection minimizes a convex $f$-divergence for every positive prior, Theorem 1 shows that the divergence is a nonnegative multiple of relative entropy. |
+| [Interpreting the real exponential field and recovering parameters from Abel transitions](https://hexagonmath.org/pdf/2612.10843v1) | [2612.10843v1](https://hexagonmath.org/2612.10843v1) | For unequal parameters, order, addition and the transition map suffice to interpret the real exponential field. Two limits in that field recover the ordered pair of parameters. |
 
-For these nine papers, select **Download source** or **Browse source files** on the corresponding Hexagon record.
+For these ten papers, select **Download source** or **Browse source files** on the corresponding Hexagon record.
 
 ## How the papers are related
 
@@ -64,13 +65,15 @@ The fourth paper starts with the spaces separated pairwise in Proposition 6.1 of
 
 The first Abel transitions paper asks what order, addition and a change of Abel coordinates can define. Its formula for the unit works even when the limiting drift is constant. The paper gives a criterion for defining both the integers and ordinary multiplication.
 
-The second Abel transitions paper uses a quadratic correction to the profile at the halving width to identify a smaller width and a wider Gaussian window. It also shows that when the limiting drift is nonconstant and multiplication is not definable, every definable function with vanishing unit increments approaches a one-periodic function uniformly on successive unit intervals. Whether every analytic transition with unequal exponential parameters defines multiplication remains open.
+The second Abel transitions paper uses a quadratic correction to the profile at the halving width to identify a smaller width and a wider Gaussian window. It also shows that when the limiting drift is nonconstant and multiplication is not definable, every definable function with vanishing unit increments approaches a one-periodic function uniformly on successive unit intervals.
+
+The third Abel transitions paper shows that the transition germ determines both parameters and both coordinate germs. When the limiting drift is nonconstant, ordinary multiplication on the original line is definable exactly when the numerical integers are definable in the interpreted field. Whether every analytic transition with unequal exponential parameters defines multiplication remains open.
 
 The fifth paper compares the height coordinates of the first paper. For distinct bases $b,c>e^{1/e}$, the difference $A_b(T_c(t))-t$ approaches a nonconstant periodic function as $t$ tends to infinity. Rescaling its group of periods recovers the integers. Theorem F also covers two distinct real analytic tetrations with positive derivatives to the same base above this threshold. Theorem E settles Walker’s question by proving that his smooth generalized logarithm is nowhere real analytic.
 
 ## How to cite
 
-Cite the individual preprint that contains the result you use. The Hexagon identifiers below include the version suffix `v1`. All fourteen papers are unrefereed preprints.
+Cite the individual preprint that contains the result you use. The Hexagon identifiers below include the version suffix `v1`. All fifteen papers are unrefereed preprints.
 
 - Etsuo Kato (2026). [Abel functions for exponential maps: Kneser's construction, sharp growth and analytic dependence](https://github.com/etsuokato/kneser-tetration/blob/v1.0.0/abel.pdf). Hexagon preprint [hexagon:2612.06091v1](https://hexagonmath.org/2612.06091v1).
 - Etsuo Kato (2026). [Lie algebras generated by tetration at integer heights: exceptional pairs and the Kneser case](https://github.com/etsuokato/kneser-tetration/blob/v1.0.0/pairs.pdf). Hexagon preprint [hexagon:2612.06796v1](https://hexagonmath.org/2612.06796v1).
@@ -86,8 +89,9 @@ Cite the individual preprint that contains the result you use. The Hexagon ident
 - Etsuo Kato (2026). [The cost of short windows in frequency recovery with a polynomial trend](https://hexagonmath.org/pdf/2612.10553v1). Hexagon preprint [hexagon:2612.10553v1](https://hexagonmath.org/2612.10553v1).
 - Etsuo Kato (2026). [Beyond the halving scale of exponential Abel transitions](https://hexagonmath.org/pdf/2612.10576v1). Hexagon preprint [hexagon:2612.10576v1](https://hexagonmath.org/2612.10576v1).
 - Etsuo Kato (2026). [Characterizing relative entropy by one fixed three-point moment constraint](https://hexagonmath.org/pdf/2612.10586v1). Hexagon preprint [hexagon:2612.10586v1](https://hexagonmath.org/2612.10586v1).
+- Etsuo Kato (2026). [Interpreting the real exponential field and recovering parameters from Abel transitions](https://hexagonmath.org/pdf/2612.10843v1). Hexagon preprint [hexagon:2612.10843v1](https://hexagonmath.org/2612.10843v1).
 
-[Download the current BibTeX entries](references.bib) for all fourteen papers. Hexagon v1 corresponds to manuscript version 1.0.0 for the first four papers and **1.5.2** for the fifth. The Abel, Lie algebra and linear relations papers use pdfLaTeX on Hexagon and XeLaTeX on GitHub. Page breaks may differ, so cite theorem or equation numbers when possible.
+[Download the current BibTeX entries](references.bib) for all fifteen papers. Hexagon v1 corresponds to manuscript version 1.0.0 for the first four papers and **1.5.2** for the fifth. The Abel, Lie algebra and linear relations papers use pdfLaTeX on Hexagon and XeLaTeX on GitHub. Page breaks may differ, so cite theorem or equation numbers when possible.
 
 ### GitHub releases
 
@@ -98,7 +102,7 @@ The fourth paper received its Hexagon identifier after the release. The [bibliog
 
 ## AI use disclosure
 
-All fourteen Hexagon v1 records carry the labels **Primarily AI-generated text** and **Human understanding: no parts**. At the time of submission to Hexagon, the author reported that no part of the mathematical contribution in any of these papers had been both checked and understood by a human.
+All fifteen Hexagon v1 records carry the labels **Primarily AI-generated text** and **Human understanding: no parts**. At the time of submission to Hexagon, the author reported that no part of the mathematical contribution in any of these papers had been both checked and understood by a human.
 
 ### First three papers
 
@@ -151,6 +155,10 @@ All nine Hexagon records list OpenAI ChatGPT, Anthropic Claude Opus 5.6 and Goog
 - [2612.10553v1](https://hexagonmath.org/2612.10553v1) — OpenAI ChatGPT (GPT-6) developed the mathematical arguments and drafted the manuscript. Claude Opus 5.6 and Gemini 3.1 Pro reviewed versions 0.1–0.5. Claude also suggested the limiting risk formula, extensions and references. Python was used for numerical checks. The [AI assistance section](https://hexagonmath.org/pdf/2612.10553v1#page=13) describes the development of the proofs.
 - [2612.10576v1](https://hexagonmath.org/2612.10576v1) — ChatGPT developed the arguments and drafted the manuscript. Gemini 3.1 Pro and Claude Opus 5.6 reviewed an early draft and versions 0.3–0.7. Claude also suggested refinements to the regularity assumptions, the distinction between rational and real filter data and the extension to three widths. The [AI assistance section](https://hexagonmath.org/pdf/2612.10576v1#page=16) details these contributions.
 - [2612.10586v1](https://hexagonmath.org/2612.10586v1) — ChatGPT developed the mathematical arguments and drafted and revised the manuscript. Gemini 3.1 Pro and Claude Opus 5.6 reviewed the first six drafts. Claude’s reports contributed the increment argument, the extension to interior means, the periodic perturbation, the logarithmic threshold, the rationality criterion and the rate and lower-bound arguments in Propositions 11–12. ChatGPT developed the common dilation limit proof, the general little-o condition, the vanishing-tolerance argument, the fixed-argument proof of (14) and the rescaled cutoff in Proposition 12. See the [AI assistance section](https://hexagonmath.org/pdf/2612.10586v1#page=14).
+
+### AI use in the third Abel transitions paper (29 December 2026)
+
+- [2612.10843v1](https://hexagonmath.org/2612.10843v1) — OpenAI ChatGPT developed the arguments, checked proofs, searched the literature and drafted and revised the manuscript. Google Gemini 3.1 Pro and Anthropic Claude Opus 5.6 reviewed versions 0.1–0.4 and suggested clarifications to the references, domains and drift hypothesis. Claude also suggested the transfer criterion, the comparability hypothesis in Theorem 8, two corollaries on coordinate recovery and the comparison with a single orbit. No proof assistant was used. See the [AI disclosure](https://hexagonmath.org/pdf/2612.10843v1#page=10).
 
 ## Build the PDFs
 
